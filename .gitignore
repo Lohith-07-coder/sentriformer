@@ -10,7 +10,22 @@ venv/
 # corpus / data never committed
 *.parquet
 *.jsonl
-*.csv
+/model_training/data/
+/legacy/model_training/data/
+/sentriformer/data/**/*.csv
+/sentriformer/wsp_runs/**/*.csv
+/apps/sentrimail/data/*.csv
+/reconstruction_workspace/
+/private/
+.venv-*/
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+*acceptance*.pdf
+*ICRFCS*486*.pdf
+*.safetensors
+*.ckpt
 *.npy
 *.npz
 *LOCAL_ONLY*
@@ -18,3 +33,13 @@ apps/sentrimail/data/*.json
 # checkpoints: only the deployed one is allowed
 *.pt
 !sentriformer/wsp_runs/FINAL_T5a/sentriformer_t5a.pt
+
+/rawdata/
+/sentriformer/data/corpus_stats_local.json
+# Local audit notes and machine-specific inventories
+/camera_ready_revision/*.md
+/camera_ready_revision/phase_2/*.md
+/camera_ready_revision/phase_2/*.json
+/camera_ready_revision/phase_2b/*.md
+/camera_ready_revision/**/*.csv
+!/camera_ready_revision/phase_2b/human_eval_templates/*_template.csv

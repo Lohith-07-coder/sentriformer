@@ -1,0 +1,21 @@
+# SentriFormer ICRFCS-2027 Phase 2 — Reproducible Research Environment
+# Target Python: 3.11.x (matches apps/sentrimail/runtime.txt: 3.11.7)
+# Original benchmark runtime: torch==2.6.0+cu124 (latency_benchmark.json)
+#
+# Install PyTorch CUDA wheel FIRST from the official PyTorch index:
+#   uv pip install --python .venv-phase2/Scripts/python.exe \
+#     torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# Then install the remaining packages:
+#   uv pip install --python .venv-phase2/Scripts/python.exe -r camera_ready_revision/phase_2/requirements_phase2.txt
+
+# Original tokenizer config uses "tokenizer_class": "TokenizersBackend" (introduced in transformers 5.x)
+transformers>=5.0.0
+tokenizers>=0.20.0,<1.0.0
+datasets>=3.0.0,<4.0.0
+pyarrow>=17.0.0,<20.0.0
+pandas>=2.2.0,<3.0.0
+numpy==2.4.6
+scikit-learn>=1.5.0,<2.0.0
+scipy>=1.13.0,<2.0.0
+matplotlib>=3.9.0,<4.0.0
+tqdm>=4.66.0,<5.0.0
