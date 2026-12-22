@@ -21,7 +21,7 @@ from sentriformer.corpus.extract_custsupp import extract_customer_support
 from sentriformer.corpus.extract_bitext import extract_bitext
 
 # Paths
-ROOT_DIR = r"c:\Users\nan33\OneDrive\Desktop\6th sem projects\SENTRIMAIL-MPW1"
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAWDATA_DIR = os.path.join(ROOT_DIR, "rawdata")
 OUTPUT_DIR = os.path.join(ROOT_DIR, "sentriformer", "data")
 SUPERVISED_DIR = os.path.join(OUTPUT_DIR, "supervised")
@@ -50,7 +50,7 @@ class CorpusWriter:
         self.group_sets = {"train": set(), "val": set(), "test": set()}
 
     def write(self, record: SentriRecord):
-        rec_dict = record.to_dict()
+        rec_dict = vars(record)
         split = record.split
         line = json.dumps(rec_dict, ensure_ascii=False)
         self.files[split].write(line + "\n")
@@ -90,7 +90,7 @@ def convert_jsonl_to_parquet(jsonl_path: str, parquet_path: str, chunk_size: int
             if len(records) >= chunk_size:
                 df = pd.DataFrame(records)
                 df["metadata"] = df["metadata"].apply(lambda m: json.dumps(m) if isinstance(m, dict) else str(m))
-                table = pa.Table.from_pandas(df)
+                table = pa.Table.from_pandas(df, schema=pa.schema([(name, pa.string()) for name in df.columns]))
                 if writer is None:
                     writer = pq.ParquetWriter(parquet_path, table.schema, compression="snappy")
                 writer.write_table(table)
@@ -99,7 +99,7 @@ def convert_jsonl_to_parquet(jsonl_path: str, parquet_path: str, chunk_size: int
         if records:
             df = pd.DataFrame(records)
             df["metadata"] = df["metadata"].apply(lambda m: json.dumps(m) if isinstance(m, dict) else str(m))
-            table = pa.Table.from_pandas(df)
+            table = pa.Table.from_pandas(df, schema=pa.schema([(name, pa.string()) for name in df.columns]))
             if writer is None:
                 writer = pq.ParquetWriter(parquet_path, table.schema, compression="snappy")
             writer.write_table(table)
@@ -212,6 +212,8 @@ def main():
     print("      SENTRICORPUS CANONICAL PIPELINE BUILDER")
     print("=" * 70)
     start_time = time.time()
+    if "Consumer complaint narrative" not in pd.read_csv(CFPB_PATH, nrows=0).columns:
+        raise ValueError("CFPB CSV must include Consumer complaint narrative")
     init_dirs()
     
     seen_hashes: Set[str] = set()
@@ -261,6 +263,11 @@ def main():
     print(f"  Train Groups: {leakage_stats['train_groups']:,} | Val: {leakage_stats['val_groups']:,} | Test: {leakage_stats['test_groups']:,}")
     print(f"  Overlaps: Train-Val={leakage_stats['train_val_overlap']}, Train-Test={leakage_stats['train_test_overlap']}, Val-Test={leakage_stats['val_test_overlap']}")
     
+    if not leakage_stats["is_strictly_leakage_free"]:
+        raise ValueError("Overlapping groups across splits")
+    del seen_hashes
+    writer.group_sets.clear()
+
     # Convert JSONL to Parquet
     print("\n" + "-" * 50)
     print("Converting JSONL to High-Performance Parquet Format...")
@@ -302,7 +309,7 @@ def main():
         "leakage_audit": leakage_stats
     }
     
-    stats_path = os.path.join(OUTPUT_DIR, "corpus_stats.json")
+    stats_path = os.path.join(OUTPUT_DIR, "corpus_stats_local.json")
     with open(stats_path, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
         

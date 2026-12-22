@@ -3,7 +3,8 @@ Bitext Customer Support LLM Dataset Extractor
 """
 import hashlib
 from typing import Iterator, Set, Dict, Any
-from datasets import load_dataset
+import csv
+from pathlib import Path
 from .schema import SentriRecord, CanonicalSource, ExampleType
 from .cleaner import clean_text, normalize_for_dedup, is_valid_text
 from .splitter import assign_split
@@ -17,7 +18,13 @@ def extract_bitext(
     Extracts instruction-response pairs from Bitext dataset,
     normalizes and deduplicates, and assigns split based on instruction hash.
     """
-    ds = load_dataset("bitext/Bitext-customer-support-llm-chatbot-training-dataset", split="train")
+    local = Path(__file__).resolve().parents[2] / "rawdata" / "bitext.csv"
+    if local.exists():
+        with local.open(encoding="utf-8-sig", newline="") as stream:
+            ds = list(csv.DictReader(stream))
+    else:
+        from datasets import load_dataset
+        ds = load_dataset("bitext/Bitext-customer-support-llm-chatbot-training-dataset", split="train")
     
     count = 0
     for idx, row in enumerate(ds):

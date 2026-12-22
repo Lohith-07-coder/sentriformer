@@ -44,7 +44,7 @@ def extract_cfpb(
         # Filter for rows with narrative
         narrative_chunk = chunk.dropna(subset=["Consumer complaint narrative"])
         
-        for _, row in narrative_chunk.iterrows():
+        for row in narrative_chunk.to_dict("records"):
             raw_narrative = str(row["Consumer complaint narrative"])
             cleaned = clean_text(raw_narrative)
             
