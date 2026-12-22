@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-22",
+  "corpus": {
+    "build_timestamp": "2026-12-22 16:48:47",
+    "elapsed_seconds": 2031.92,
+    "total_canonical_records": 3533185,
+    "splits": {
+      "train": {
+        "count": 3179966,
+        "percentage": 90.0
+      },
+      "val": {
+        "count": 176323,
+        "percentage": 4.99
+      },
+      "test": {
+        "count": 176896,
+        "percentage": 5.01
+      }
+    },
+    "sources": {
+      "customer_support": 16936,
+      "bitext": 24272,
+      "twcs": 1048999,
+      "cfpb": 2442978
+    },
+    "leakage_audit": {
+      "train_groups": 2943268,
+      "val_groups": 163051,
+      "test_groups": 163708,
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0,
+      "is_strictly_leakage_free": true
+    }
+  },
+  "parquet_rows": {
+    "train.parquet": 3179966,
+    "classification_train.parquet": 2214255,
+    "dialogue_train.parquet": 893795,
+    "csat_train.parquet": 15217,
+    "val.parquet": 176323,
+    "classification_val.parquet": 122701,
+    "dialogue_val.parquet": 49550,
+    "csat_val.parquet": 849,
+    "test.parquet": 176896,
+    "classification_test.parquet": 122958,
+    "dialogue_test.parquet": 49866,
+    "csat_test.parquet": 870
+  },
+  "architecture_groups_passed": 5,
+  "core_parameters": 11447296,
+  "fixture_groups_passed": 4,
+  "python": "3.11.15",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "cuda_compiled": "12.4",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "pyarrow": "19.0.1",
+    "numpy": "2.4.6",
+    "datasets": "3.6.0",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "tqdm": "4.70.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "cuda_matmul": true,
+  "model": {
+    "strict_load_ok": true,
+    "unique_params": 11654698,
+    "tied_lm_head": true,
+    "tied_enc_dec_emb": true
+  },
+  "vocabulary": 16000,
+  "checkpoint": {
+    "step": 2000,
+    "train_run": "T5a",
+    "sha256": "4205c569b1d175ed3378a4867c5406954ffe5f408edf696b7d0aad9016ea38f5",
+    "sha256_match": true
+  },
+  "cold_analyze_ms": {
+    "cpu": 738.74,
+    "cuda": 685.79
+  },
+  "inventory": {
+    "raw_datasets": 4,
+    "processed_parquets": 12,
+    "checkpoints": 1
+  }
+}
