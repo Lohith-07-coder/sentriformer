@@ -8,6 +8,26 @@ Each project has a research paper (IEEE two-column) in [`research_publications/`
 [SentriMail paper (PDF)](research_publications/SentriMail_Paper/paper.pdf) ·
 [summary](research_publications/FINAL_RESEARCH_SUMMARY.md)
 
+## ICRFCS-2027 Research Revision
+
+Paper **ICRFCS-486** is under revision following 11 reviewer comments. The core corpus has been reconstructed and checked. Historical model scores below refer to the original research splits. All reviewer responses remain open pending manuscript updates or additional evidence.
+
+**[View Detailed Reviewer Responses and Research Progress](./REVIEWER_RESPONSES.md)**
+
+[Compliance dashboard](./REVIEWER_RESPONSES.md#reviewer-compliance-dashboard) ? [Reviewer 1](./REVIEWER_RESPONSES.md#reviewer-1) ? [Reviewer 2](./REVIEWER_RESPONSES.md#reviewer-2) ? [Reproduction](./REVIEWER_RESPONSES.md#reproducibility-and-experimental-evidence) ? [Remaining work](./REVIEWER_RESPONSES.md#remaining-research-and-implementation-tasks)
+
+| Area | Revision status |
+|---|---|
+| Research audit | Complete, 11 concerns traced |
+| Environment verification | Architecture, tokenizer and T5a inference passed |
+| Dataset recovery | Four core inputs available, historical splits and earlier checkpoints missing |
+| Dataset preprocessing | Complete, 12 core Parquet files |
+| Dataset quality validation | Structural checks passed, full review pending |
+| Model improvement | Experiments pending |
+| Baseline comparisons | Matched pretrained comparisons pending |
+| Human evaluation | Blank forms and agreement tools ready, ratings pending |
+| Camera-ready manuscript | Corrections identified, edits pending |
+
 ## Results
 
 | SentriFormer (sealed test set, scored once) | Value |
@@ -62,6 +82,37 @@ python run.py             # http://localhost:8088
 ```
 
 SentriMail loads SentriFormer from `../../../sentriformer` relative to `app/` (this repo's layout). Set `SENTRIFORMER_DIR` to override it. Without SentriFormer, the app falls back to DistilBERT, rules and templates.
+
+## Rebuild the training corpus
+
+Run from the repository root. The four inputs go under `rawdata/`. The files and generated splits are excluded from Git.
+
+| Input | Local path | Download |
+| --- | --- | --- |
+| CFPB complaints | `rawdata/complaints.csv` | [Pinned bulk CSV archive](https://huggingface.co/datasets/vivekkopthsd/cfpb-consumer-complaints/resolve/280afed1c919ffc14802e0771b895da323b86a48/complaints.csv.zip) |
+| Twitter Customer Support | `rawdata/twcs.csv` | [Kaggle TWCS](https://www.kaggle.com/datasets/thoughtvector/customer-support-on-twitter), extract `twcs/twcs.csv` |
+| Customer satisfaction | `rawdata/archive (1)/Customer_support_data.csv` | [Kaggle customer support](https://www.kaggle.com/datasets/akashbommidi/customer-support-data) |
+| Bitext | `rawdata/bitext.csv` | [Training CSV](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset/resolve/main/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv) |
+
+The live CFPB ZIP downloaded on December 22, 2026 lacked the required `Consumer complaint narrative` column. The pinned mirror contains an earlier snapshot with 17,021,062 rows. Its splits differ from the September 2026 paper dataset. Use the original splits to reproduce published scores.
+
+```bash
+python -m pip install pandas==2.3.3 pyarrow==19.0.1
+python -m sentriformer.corpus.build_corpus
+```
+
+The builder normalizes Unicode and whitespace, filters unusable text, removes normalized duplicates and reconstructs Twitter conversations. It excludes replies flagged as deflections from dialogue targets. A deterministic group hash assigns approximately 90% to training and 5% each to validation and testing. The builder checks for shared group IDs before exporting Parquet.
+
+Rerunning replaces the local splits. Each of `train`, `val` and `test` produces JSONL and Parquet under `sentriformer/data/` and separate `classification_*`, `dialogue_*` and `csat_*` Parquet files under `sentriformer/data/supervised/`. See `sentriformer/data/corpus_stats_local.json` for counts and group overlap. The checked-in `corpus_stats.json` describes the original experiment.
+
+The December 22, 2026 rebuild produced **3,533,185 unique records** with zero group IDs shared across splits. Task subsets overlap, so their counts are not additive.
+
+| Dataset | Train | Validation | Test |
+| --- | ---: | ---: | ---: |
+| Full corpus | 3,179,966 | 176,323 | 176,896 |
+| Classification | 2,214,255 | 122,701 | 122,958 |
+| Dialogue | 893,795 | 49,550 | 49,866 |
+| CSAT | 15,217 | 849 | 870 |
 
 ## Data and licence notes
 
