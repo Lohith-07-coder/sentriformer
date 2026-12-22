@@ -19,13 +19,15 @@ import time
 import json
 import re
 import datetime
+from pathlib import Path
 from typing import List, Dict, Any
 import numpy as np
 import torch
 from transformers import AutoTokenizer
 
-ROOT_DIR = r"c:\Users\nan33\OneDrive\Desktop\6th sem projects\SENTRIMAIL-MPW1"
-sys.path.insert(0, ROOT_DIR)
+ROOT_DIR = os.environ.get("SENTRIFORMER_ROOT", str(Path(__file__).resolve().parents[2]))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 from sentriformer.model.config import SentriFormerConfig
 from sentriformer.model.sentriformer import SentriFormerForConditionalGeneration
@@ -36,11 +38,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 TOKENIZER_PATH = os.path.join(ROOT_DIR, "sentriformer", "tokenizer", "sentritokenizer_v1")
 CONFIG_PATH = os.path.join(ROOT_DIR, "sentriformer", "checkpoints", "config.json")
 DIALOGUE_CKPT = os.path.join(ROOT_DIR, "sentriformer", "checkpoints", "dialogue", "dialogue_sft_best.pt")
-OUTPUT_DIR = os.path.join(ROOT_DIR, "sentriformer", "results", "dialogue")
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+OUTPUT_DIR = os.environ.get("SENTRIFORMER_DIALOGUE_AUDIT_DIR", str(Path(ROOT_DIR) / "sentriformer" / "results" / "dialogue"))
 
-AUDIT_JSON = os.path.join(OUTPUT_DIR, "dialogue_quality_audit.json")
-AUDIT_MD = os.path.join(OUTPUT_DIR, "M9_3_1_DIALOGUE_QUALITY_AUDIT.md")
+AUDIT_JSON = str(Path(OUTPUT_DIR) / "dialogue_quality_audit.json")
+AUDIT_MD = str(Path(OUTPUT_DIR) / "M9_3_1_DIALOGUE_QUALITY_AUDIT.md")
 
 
 def timestamp():
@@ -261,6 +262,7 @@ def audit_response(response: str, expected_keywords: List[str]) -> Dict[str, Any
 
 
 def main():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
     log("=" * 80)
     log("  [M9.3.1] SENTRIFORMER DIALOGUE RESPONSE QUALITY AUDIT")
     log("=" * 80)

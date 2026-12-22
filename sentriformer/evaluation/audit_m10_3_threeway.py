@@ -36,6 +36,7 @@ import json
 import math
 import random
 import datetime
+from pathlib import Path
 from typing import List, Dict, Any, Tuple
 import numpy as np
 import torch
@@ -43,8 +44,9 @@ import torch.nn.functional as F
 import pyarrow.parquet as pq
 from transformers import AutoTokenizer
 
-ROOT_DIR = r"c:\Users\nan33\OneDrive\Desktop\6th sem projects\SENTRIMAIL-MPW1"
-sys.path.insert(0, ROOT_DIR)
+ROOT_DIR = os.environ.get("SENTRIFORMER_ROOT", str(Path(__file__).resolve().parents[2]))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 from sentriformer.model.config import SentriFormerConfig
 from sentriformer.model.sentriformer import SentriFormerForConditionalGeneration
@@ -63,11 +65,10 @@ M102_CKPT = os.path.join(ROOT_DIR, "sentriformer", "checkpoints", "clean_sft", "
 M103_CKPT = os.path.join(ROOT_DIR, "sentriformer", "checkpoints", "m10_3_sft", "m10_3_sft_best.pt")
 TEST_PARQUET = os.path.join(ROOT_DIR, "sentriformer", "data", "supervised", "clean_dialogue_test.parquet")
 
-OUTPUT_DIR = os.path.join(ROOT_DIR, "sentriformer", "results", "m10_3_audit")
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+OUTPUT_DIR = os.environ.get("SENTRIFORMER_M103_AUDIT_DIR", str(Path(ROOT_DIR) / "sentriformer" / "results" / "m10_3_audit"))
 
-AUDIT_JSON = os.path.join(OUTPUT_DIR, "m10_3_threeway_audit.json")
-AUDIT_MD = os.path.join(OUTPUT_DIR, "M10_3_BEHAVIORAL_AUDIT.md")
+AUDIT_JSON = str(Path(OUTPUT_DIR) / "m10_3_threeway_audit.json")
+AUDIT_MD = str(Path(OUTPUT_DIR) / "M10_3_BEHAVIORAL_AUDIT.md")
 
 
 def timestamp():
@@ -495,6 +496,7 @@ def summarize(stats, N):
 # ══════════════════════════════════════════════════════════════════════════════
 
 def main():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
     log("=" * 80)
     log("  [M10.3] THREE-WAY BEHAVIORAL QUALITY AUDIT (M9.3 vs M10.2 vs M10.3)")
     log("=" * 80)
