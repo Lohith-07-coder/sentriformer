@@ -12,9 +12,22 @@ def kappa(a,b):
     x,y=Counter(a),Counter(b)
     expected=sum(x[k]*y[k] for k in x)/n**2
     return {'raw_agreement':observed,'cohen_kappa':(observed-expected)/(1-expected) if expected<1 else None}
-def main():
+def main(reduced=False):
+    global R
     api=API();ids=read(D/'projects.json')
     source=read(D/'main/tasks.json')
+    title=TITLES['repeat']
+    if reduced:
+        R=D/'repeat150'
+        R.mkdir(exist_ok=True)
+        folder=D.parent/'phase5a'
+        full=validate(api.tasks(ids['main']),source)
+        source=read(folder/'queues.json')['reduced']
+        chosen={t['data']['sample_id'] for t in source}
+        if len(chosen)!=150 or any(r['sample_id'] in chosen and r['status']=='completed' for r in full):
+            raise ValueError('Check reduced sample or prior exposure')
+        ids['main']=read(folder/'projects.json')['reduced']
+        title+=' 150'
     original=validate(api.tasks(ids['main']),source)
     if counts(original)['remaining']:
         print('Repeat locked until all main tasks are submitted.');return
@@ -31,7 +44,7 @@ def main():
         print('Repeat opens UTC',study['ready'],'target completion by',study['due']);return
     ref={r['data']['sample_id']:r['data']['text'] for r in source}
     tasks=[{'data':{'sample_id':alias,'text':ref[sid]}} for alias,sid in study['mapping'].items()]
-    pid=api.ensure('repeat',TITLES['repeat'],tasks)
+    pid=api.ensure('repeat',title,tasks)
     repeats=validate(api.tasks(pid),tasks)
     if counts(repeats)['remaining']:return
     first={r['sample_id']:r['label'] for r in original}
@@ -42,4 +55,6 @@ def main():
     write(R/'consistency.json',stats)
     csvfile(R/'disagreements.csv',[r for r in pairs if r['first']!=r['repeat']],pairs[0].keys())
     print(stats)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import sys
+    main('--reduced' in sys.argv)

@@ -6,7 +6,7 @@
 
 [Inventory and SHA-256 values](dataset_inventory.json) cover the four raw inputs, alternate CFPB file, ZIPs, core Parquet files, label map, tokenizer and deployed weights. The original inputs for this rebuild were 17,021,062 CFPB rows, 2,811,774 tweets, 85,907 support tickets and 26,872 Bitext examples. The 20,022,624-row live CFPB export omitted the narrative and was excluded. See [input provenance](../../README.md#rebuild-the-training-corpus). All twelve Parquet files have the expected split sizes. Canonical text and all CSAT targets are populated. Missing responses are expected for complaint-only records and suppressed deflections. A missing response must never be interpreted as neutral sentiment.
 
-![Retained source counts](../../docs/reviewer_revision/phase_4/sources.png)
+![Retained source counts](../../docs/reviewer_revision/figures/sources.png)
 
 *Figure 1. Canonical records after source-specific extraction. Supervised subsets overlap and do not add to the total.*
 
@@ -41,7 +41,7 @@ Within training, 8,506 canonical inputs repeat exactly beyond their first occurr
 | customer_support | 249,744 | 249,615 | 14.7 | 8 | 32 | 46 | 94 | 0.01% | 97.12% |
 | bitext | 3,445,392 | 3,445,366 | 141.9 | 118 | 238 | 284 | 397 | 0.01% | 72.28% |
 
-![Token histogram](../../docs/reviewer_revision/phase_4/tokens.png)
+![Token histogram](../../docs/reviewer_revision/figures/tokens.png)
 
 *Figure 2. Untruncated sequence lengths with a logarithmic count axis. The rightmost bin pools long inputs.*
 
@@ -49,7 +49,7 @@ Within training, 8,506 canonical inputs repeat exactly beyond their first occurr
 
 [All 33 classes](routing_distribution.csv) include original IDs, split counts, normalized unique training inputs, class share, maximum-to-class ratio, archived precision, recall, F1, support and individual actions. All observed labels are in the original taxonomy. The model’s historical prediction counts are separate from reconstructed support.
 
-![Routing imbalance](../../docs/reviewer_revision/phase_4/routing.png)
+![Routing imbalance](../../docs/reviewer_revision/figures/routing.png)
 
 *Figure 3. Log-scale training counts by queue. Orange indicates a historical zero-recall class.*
 
@@ -59,11 +59,11 @@ App/website has only ten training records. The largest class has 60,894.5 times 
 
 [Source matrix](sentiment_distribution.csv) uses [archived origin totals](../../sentriformer/wsp_runs/data/aux_data_report.json) and saved T4d [validation](../../sentriformer/wsp_runs/eval_full/T4d_val/metrics.json) and [test](../../sentriformer/wsp_runs/eval_full/T4d_test/metrics.json) supports. Rows for all, distilled total and component sources overlap. Blank cells mean unavailable. A zero means a known count or structural impossibility. Reconstructed sentiment is entirely unlabelled, including all four sources. No original row-level sentiment Parquet, teacher output cache or exact teacher revision was recovered.
 
-![Archived sentiment distribution](../../docs/reviewer_revision/phase_4/sentiment.png)
+![Archived sentiment distribution](../../docs/reviewer_revision/figures/sentiment.png)
 
 *Figure 4. Historical three-class label proportions across the auxiliary splits.*
 
-![Label origin](../../docs/reviewer_revision/phase_4/provenance.png)
+![Label origin](../../docs/reviewer_revision/figures/provenance.png)
 
 *Figure 5. Historical teacher and human origin proportions. These are distinct from annotation quality.*
 
@@ -89,7 +89,7 @@ The frame excludes long, highly redacted and later-turn messages. Masking can al
 
 [Split distributions and historical performance](csat_distribution.csv) show 4,032 / 283 / 484 / 1,339 / 9,079 training ratings from one through five stars. Validation has 222 / 19 / 32 / 73 / 503 and test has 217 / 16 / 17 / 88 / 532. The [dataset loader](../../sentriformer/training/train_csat.py) reads text and maps stars to zero-based targets. The [trainer](../../sentriformer/wsp/train_v2.py) applies inverse-square-root weighting, giving two stars roughly 5.66 times the weight of five despite a 32.08-fold frequency gap. Target score and post-contact metadata must stay outside model inputs. Review explicit rating mentions and redacted duplicates before retraining.
 
-![CSAT counts](../../docs/reviewer_revision/phase_4/csat.png)
+![CSAT counts](../../docs/reviewer_revision/figures/csat.png)
 
 *Figure 6. Reconstructed star frequencies, with the historically missed rating highlighted.*
 

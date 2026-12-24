@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "quantization": "Q4_K_M",
+  "gpu_sampled_MiB": 2403,
+  "sentri_seconds": 1.8357777000055648,
+  "n": 100,
+  "routing": {
+    "invalid": 0,
+    "mean": 0.374480532000307,
+    "p95": 0.3988132800353924,
+    "seconds": 37.4480532000307,
+    "limit": 0,
+    "qwen": {
+      "accuracy": 0.2,
+      "macro_f1": 0.08545287240939416
+    },
+    "t5a": {
+      "accuracy": 0.69,
+      "macro_f1": 0.29104926620818056
+    },
+    "represented": 14
+  },
+  "sentiment": {
+    "invalid": 0,
+    "mean": 0.29691313800169156,
+    "p95": 0.3479424649762222,
+    "seconds": 29.691313800169155,
+    "limit": 0,
+    "counts": {
+      "Negative": 91,
+      "Neutral": 5,
+      "Positive": 4
+    },
+    "agreement": 0.87
+  },
+  "reply": {
+    "invalid": 0,
+    "mean": 0.3387773789995117,
+    "p95": 0.481588939964422,
+    "seconds": 33.87773789995117,
+    "limit": 0,
+    "qwen": 0.11439991104355837,
+    "t5a": 0.16268977587923872
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "seeds": [
+    0,
+    42,
+    123
+  ],
+  "hashes": {
+    "train": "8a410dab4872e5cb88d475d2852ce8b330926cdbfd255cce2b3bda8ceb6b90fb",
+    "val": "d7cf8fda08588b57c3d2ecbd5e9cd7e56ebbb457615cbbe7882c88d61c4ce1dd"
+  },
+  "cleared": {
+    "train": "f717efa0469ee2c66f7be9bbf19c8a9f9d84531f7ac04504252d56c055725622",
+    "val": "b5ce4dfd44b9eaeb42ac4af369d4af9ebd5e6c213e98136e8a5b06b2f421b11a"
+  },
+  "arms": {
+    "distilbert": {
+      "model": "distilbert/distilbert-base-uncased",
+      "aux": 0
+    },
+    "t5": {
+      "model": "google-t5/t5-small",
+      "aux": 0
+    },
+    "joint_01": {
+      "model": "distilbert/distilbert-base-uncased",
+      "aux": 0.1
+    },
+    "joint_03": {
+      "model": "distilbert/distilbert-base-uncased",
+      "aux": 0.3
+    }
+  }
+}

@@ -1,6 +1,10 @@
 # SentriFormer · local sentiment annotation
 
-## Start here
+## Active study · 24 December 2026
+
+Use the [Phase 5A dashboard and instructions](../../phase_5a/README.md). After Project 1, use Project 6 for the 150 selected cases. Leave Projects 2 and 3 untouched. The original 500-record workflow below is archived.
+
+## Original workflow
 
 1. Double-click [start_label_studio.bat](start_label_studio.bat). Keep the server local. The default [login](http://localhost:8080/user/login/) uses a generated account. In File Explorer open the repository’s `private\label_studio\.env` in Notepad. Use the values after `LABEL_STUDIO_USERNAME=` and `LABEL_STUDIO_PASSWORD=`. Never paste this file into chat or a report. No separate API token is needed.
 2. Open the [pilot](http://localhost:8080/projects/1/data) and click **Label All**. Read the customer's message. Pick one sentiment and one confidence, optionally give a short reason, then **Submit**. Submit before closing the tab. Drafts and skips do not count as completed. Resume from unlabelled tasks. The local database persists between sessions.
@@ -70,4 +74,4 @@ Open [training](http://localhost:8080/projects/3/data) for paired, BERTweet and 
 
 All-different votes or minimum scores below 0.50 abstain. Other nonunanimous votes, minimum below 0.70, normalized maximum classifier entropy above 0.75 or mixed/sarcastic wording cues produce Ambiguous. Remaining votes are silver candidates. Confidence is the minimum reported score, an uncalibrated screening statistic. Priority adds three times normalized vote entropy, twice one minus minimum score, maximum normalized classifier entropy, one per mixed or sarcasm cue and 0.5 for a voting plurality below one third of the sample. Text rules can miss irony or flag ordinary wording. Entropies use base three. Qwen supplies no probability vector.
 
-The [automated benchmark](http://localhost:8080/projects/5/data) stays empty until pilot, main and the delayed repeat are complete. Rerun after repeat completion to generate separate evaluation-only predictions. Never tune or train on them. [Reduced validation](reduced_validation_protocol.md) is a proposal. Its anonymous queue A remains private and unimported.
+The [automated benchmark](http://localhost:8080/projects/5/data) stays empty until pilot, main and the delayed repeat are complete. Rerun after repeat completion to generate separate evaluation-only predictions. Never tune or train on them. [Reduced validation](reduced_validation_protocol.md) is active in Project 6.

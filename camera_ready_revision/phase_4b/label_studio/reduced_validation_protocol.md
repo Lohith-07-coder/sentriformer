@@ -1,6 +1,6 @@
-﻿# Proposed smaller blind study · decision pending
+# Active exploratory evaluation · 24 December 2026
 
-The registered 500 main records remain intact and active. Do not run a second overlapping study or inspect model outputs. If resources require an amendment, freeze the objective, size, seed, selection, exclusions, repeat plan and analysis before viewing main outcomes. Use only the selected IDs within the main project, with a blinded task list. Avoid duplicate judgments. Current scoring and release gates still require 500.
+The 150-record amendment was activated before any main submissions. Use Project 6 only. Project 2 remains the original frozen 500-record frame. Never add the two project counts. The original 500-record scoring and release gates remain separately locked. Complete the pilot before Project 6. Use the separate reduced repeat command after 150 decisions. The 100 delayed repeat decisions measure within-person consistency only.
 
 ## Precision for overall agreement
 
@@ -13,12 +13,12 @@ These are planning estimates for a proportion near 50%, using 1.96 standard erro
 | 150 | 96 / 44 / 10 | 8.00 | 110.8 | 9.31 |
 | 500 | 323 / 157 / 20 | 4.38 | — | — |
 
-Recommend 150 only for exploratory overall estimates if roughly ±10 points is tolerable. This saves 350 main judgments. Retain 500 for the existing confirmatory comparison. A single rater cannot establish inter-rater agreement.
+Use 150 only for exploratory overall estimates if roughly ±10 points is tolerable. This saves 350 main judgments. Retain 500 for the existing confirmatory comparison. A single rater cannot establish inter-rater agreement.
 
 ## Sampling and analysis
 
 Queue A uses the frozen 500, stratified by source, length and writing style across all 20 strata. Allocate two per stratum then add one to the largest proportional shortfall until target size. Sample without replacement with Python seed 486 in sorted stratum and ID order. Multiply existing frame weights by main stratum size divided by selected count. Only IDs and masked text reach the blind queue. The three design files are alternatives. Do not combine them.
 
-True sentiment is unknown before annotation. Include all polarity options and mixed styles. Report realized per-class and source counts, ambiguous and unusable rates, coverage and weighted agreement with stratified bootstrap intervals. If a polarity has fewer than 20 usable judgments, suppress strong class-specific claims and extend to the full 500 under the prespecified design. Even 20 gives roughly ±22 points at worst. Never fill gaps using predicted labels or selectively add disagreements. Keep pilot, development and repeats outside the main denominator. Repeat 100 after 7–14 days for within-rater consistency.
+True sentiment is unknown before annotation. Include all polarity options and mixed styles. Report realized per-class and source counts, ambiguous and unusable rates, coverage and weighted agreement with stratified bootstrap intervals. If a polarity has fewer than 20 usable judgments, suppress strong class-specific claims and consider a documented extension using only the 350 remaining unique records. Even 20 gives roughly ±22 points at worst. Never fill gaps using predicted labels or selectively add disagreements. Keep pilot, development and repeats outside the main denominator. Repeat 100 after 7–14 days for within-rater consistency.
 
 Queue B contains uncertain training examples in descending priority. Queue C is a seeded simple random audit of 10 silver candidates without replacement. Review them separately. A small audit can expose errors but cannot certify model accuracy. Neither queue enters evaluation. No automatic training release.

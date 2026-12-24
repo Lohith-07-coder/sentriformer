@@ -1,0 +1,23 @@
+{
+  "steps": 10000,
+  "seeds": [
+    0,
+    42,
+    123
+  ],
+  "modes": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "hashes": {
+    "private/phase5a/train.parquet": "8a410dab4872e5cb88d475d2852ce8b330926cdbfd255cce2b3bda8ceb6b90fb",
+    "private/phase5a/val.parquet": "d7cf8fda08588b57c3d2ecbd5e9cd7e56ebbb457615cbbe7882c88d61c4ce1dd",
+    "private/phase5b/routing_train.parquet": "3102bdba06184aa1b4312e78c8fb7656571fc13317306dff4eae079ad3cf67a0",
+    "private/phase5b/routing_val.parquet": "7cb4d8867b8c9b83e1ceb550b8c070c061af01825724999668c67f14782bff62",
+    "private/phase5b/reply_train.parquet": "95ccfee220571ec3e27feb40bfe5eadd6a7d6d3055d45ce8e7c66e56e27ddbd6",
+    "private/phase5b/reply_val.parquet": "3d440817be9c9018cbac72d97250be74c19b109b23eadcba56018c638a31a2ff"
+  }
+}

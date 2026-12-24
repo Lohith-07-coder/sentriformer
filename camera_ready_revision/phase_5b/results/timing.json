@@ -1,0 +1,13 @@
+{
+  "timed_seconds": {
+    "extraction": 35.037461799918674,
+    "teacher": 2.0770986000425182,
+    "heads_and_E0": 36.16302139963955,
+    "gradients": 3.5588996000005864,
+    "smoke": 6.955768000043463,
+    "recovery": 0.8418855999480002,
+    "clean_archive_smoke": 3.0170626000035554
+  },
+  "total_hours": 0.02434755488877676,
+  "estimated_sentri_hours": 9.660788888949254
+}

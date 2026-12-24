@@ -1,0 +1,12 @@
+{
+  "rows": 512,
+  "seconds": 0.7326596999773756,
+  "rows_s": 698.8237513484235,
+  "peak_MiB": 228.1767578125,
+  "bytes": 524416,
+  "reload_seconds": 0.013749699981417507,
+  "max_abs": 4.172325134277344e-07,
+  "checked": 32,
+  "dataset": "bd8efc1b23f35df723b686d5eccca1e9d126faa3fda3e8c55dec7e6265bafdad",
+  "length": 128
+}

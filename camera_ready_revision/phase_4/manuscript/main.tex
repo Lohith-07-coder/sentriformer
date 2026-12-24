@@ -1,3 +1,9 @@
+% Phase 5C font setup for IEEEtran before fontspec loads
+\DeclareFontFamily{TU}{ptm}{}
+\DeclareFontShape{TU}{ptm}{m}{n}{<->"[texgyretermes-regular.otf]"}{}
+\DeclareFontShape{TU}{ptm}{m}{it}{<->"[texgyretermes-italic.otf]"}{}
+\DeclareFontShape{TU}{ptm}{bx}{n}{<->"[texgyretermes-bold.otf]"}{}
+\DeclareFontShape{TU}{ptm}{bx}{it}{<->"[texgyretermes-bolditalic.otf]"}{}
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
 \usepackage{fontspec}
@@ -26,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-Customer-support teams need every incoming complaint to be routed, assessed for sentiment and likely satisfaction, and answered. Today this is typically done by chaining several large pre-trained models, which is costly to host and hard to audit. We ask whether one small model trained only on public support data can do all of it. SentriFormer is an 11.65M-parameter encoder--decoder Transformer, pre-trained from scratch on 3.54M complaint and support records. A shared encoder drives three classification heads (33-way routing, sentiment and five-level satisfaction) and a decoder that drafts replies, using shared model weights. On 123,229 sealed test complaints, SentriFormer routes with 73.7\% accuracy (95\% CI 73.5--74.0; majority class 27.2\%). Routing accuracy rises to 85.0\% under an exploratory post-hoc grouping of 24 families. Sentiment accuracy is 88.1\% (macro-F1 0.758) and 82.0\% of satisfaction predictions are within one star. Two training interventions specific to customer support account for most of the reply-quality gains. Role-verified multi-turn context with a portal-redirect filter cuts replies that bounce the customer to another channel from 31.3\% to 0.7\%. A targeted reply filter cuts broken-link replies from 5.8\% to 0.4\% and generic phrasing from 25.8\% to 16.6\%. We also report two silent failure modes of multi-task training, each with a cheap repair, and seven interventions that did not survive pre-registered criteria. The full model answers in 30\,ms (classification) and 275\,ms (with a drafted reply) on a laptop CPU.
+Customer-support teams need every incoming complaint to be routed, assessed for sentiment and likely satisfaction, and answered. Today this is typically done by chaining several large pre-trained models, which is costly to host and hard to audit. We ask whether one small model trained only on public support data can do all of it. SentriFormer is an 11.65M-parameter encoder--decoder Transformer, pre-trained from scratch on 3.54M complaint and support records. A shared encoder drives three classification heads (33-way routing, sentiment and five-level satisfaction) and a decoder that drafts replies, using shared model weights. On 123,229 historical sealed test complaints, SF-Ctx routes with 73.7\% accuracy (95\% CI 73.5--74.0; majority class 27.2\%). Routing accuracy rises to 85.0\% under an exploratory post-hoc grouping of 24 families. Sentiment accuracy is 88.1\% (macro-F1 0.758) and 82.0\% of satisfaction predictions are within one star. We compare two interventions using automated reply indicators. Role-verified multi-turn context with a portal-redirect filter cuts replies that bounce the customer to another channel from 31.3\% to 0.7\%. A targeted reply filter cuts broken-link replies from 5.8\% to 0.4\% and generic phrasing from 25.8\% to 16.6\%. We also report two silent failure modes of multi-task training, each with a cheap repair, and seven interventions that did not survive pre-registered criteria. The historical benchmark reports 30\,ms (heads plus one token) and 275\,ms (with a drafted reply) on a laptop CPU.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -57,9 +63,9 @@ Table~\ref{tab:prior} positions our work against representative prior systems.
 % R1.6
 \textbf{Customer support.} Prior work studies response generation~\cite{xu2017new,hardalov2018towards}, complaint detection~\cite{preotiucpietro2019automatically,jin2020complaint}, product classification~\cite{oyewola2023consumer} and dialogue acts~\cite{oraby2017how}. We examine whether a shared model can perform triage and drafting together.
 
-\textbf{Model design.} Our architecture follows the Transformer~\cite{vaswani2017attention} and the text-to-text approach of T5~\cite{raffel2020exploring}. Unlike DistilBERT~\cite{sanh2019distilbert}, our backbone is trained from scratch. Hard sharing~\cite{caruana1997multitask} couples task updates. Uncertainty weighting~\cite{kendall2018multitask} is a possible alternative. Label smoothing~\cite{muller2019labelsmoothing} changes target distributions, whereas focal loss~\cite{lin2017focal} emphasizes hard examples.
+\textbf{Model design.} We build on the Transformer~\cite{vaswani2017attention} and the text-to-text approach of T5~\cite{raffel2020exploring}. Unlike DistilBERT~\cite{sanh2019distilbert}, our backbone is trained from scratch. Hard sharing~\cite{caruana1997multitask} couples task updates. Uncertainty weighting~\cite{kendall2018multitask} is a possible alternative. Label smoothing~\cite{muller2019labelsmoothing} changes target distributions, whereas focal loss~\cite{lin2017focal} emphasizes hard examples.
 
-\textbf{Generation and evaluation.} We investigate mutual-information decoding~\cite{li2016diversity} and dialogue filtering~\cite{akama2020filtering}. We report paired bootstrap intervals~\cite{koehn2004statistical} for selected comparisons. These intervals do not measure training-seed variation.
+\textbf{Generation and evaluation.} We study mutual information in decoding~\cite{li2016diversity} and dialogue filtering~\cite{akama2020filtering}. We report paired bootstrap intervals~\cite{koehn2004statistical} for selected comparisons. These intervals do not measure training-seed variation.
 \input{tables/tab_prior}
 
 \section{Problem Formulation}
@@ -136,7 +142,7 @@ Training proceeds in three stages (Fig.~\ref{fig:dev}).
 \begin{equation}
 \mathcal{L}=\mathcal{L}_{r}+0.3\,\mathcal{L}_{c}+0.3\,\mathcal{L}_{s}+\mathcal{L}_{d}+0.5\,\mathcal{L}_{u}.
 \end{equation}
-$\mathcal{L}_r$, $\mathcal{L}_c$ and $\mathcal{L}_s$ are cross-entropies with class weights $w_k\propto n_k^{-1/2}$ (normalised to mean 1) and \emph{no} label smoothing (Section~\ref{sec:failure}). $\mathcal{L}_d$ is the token-level reply loss. $\mathcal{L}_u$ is an auxiliary urgency regression that we found to be unlearnable (Section~\ref{sec:neg}). The backbone and heads use separate learning rates, and a short 2k-step head warm-up precedes full joint training so that freshly initialised heads do not disturb the pre-trained encoder.
+$\mathcal{L}_r$, $\mathcal{L}_c$ and $\mathcal{L}_s$ are cross-entropies with class weights $w_k\propto n_k^{-1/2}$ (normalised to mean 1) and \emph{no} label smoothing (Section~\ref{sec:failure}). $\mathcal{L}_d$ is the token-level reply loss. $\mathcal{L}_u$ is an auxiliary urgency regression that did not beat the mean predictor (Section~\ref{sec:neg}). The backbone and heads use separate learning rates, and the initial joint stage uses a 2k-step head warm-up so that freshly initialised heads do not disturb the pre-trained encoder.
 
 \textbf{Stage 3: support-specific dialogue data (SF-Ctx and final).} The reply targets are rebuilt in three steps:
 \begin{itemize}
@@ -144,7 +150,7 @@ $\mathcal{L}_r$, $\mathcal{L}_c$ and $\mathcal{L}_s$ are cross-entropies with cl
 \item \emph{Multi-turn context} conditions each reply on up to 256 tokens of role-tagged history (\texttt{Customer:}/\texttt{Agent:}).
 \item \emph{Portal filter} removes 65,198 pairs whose reply only redirects the customer to a portal, a direct message or another channel. This gives SF-Ctx.
 \end{itemize}
-The \emph{final} SentriFormer continues from SF-Ctx on data from which a \emph{reply filter} has removed 29,483 further replies: broken links left by URL anonymisation, whole-reply generic text, bulk personal-data requests and secret requests.
+The \emph{final} SentriFormer continues from SF-Ctx on data from which a \emph{reply filter} has removed 29,483 further replies: broken links left by URL anonymisation, whole-reply generic text, bulk personal-data requests and secret requests. Removing 13 duplicate pairs left 384,751 examples.
 
 \subsection{Closed-form drift repair}
 When an encoder shared by several heads is fine-tuned for one task, the pooled features seen by the other heads drift. Let $\mathbf{X}_{\text{old}},\mathbf{X}_{\text{new}}\in\mathbb{R}^{N\times256}$ be the pooled features of the same $N$ training inputs before and after drift. % R1.4
@@ -170,13 +176,13 @@ DistilBERT SST-2 pseudo-labels account for 92.46\% of training and 85.27\% of te
 
 \input{tables/tab_data}
 
-\textbf{Protocol.} Acceptance criteria were written down before each run: metric thresholds, a matched control run with the same number of steps on unfiltered data, and paired-bootstrap 95\% CIs. Checkpoints were selected on validation data, and each selected model was scored on the sealed test split exactly once. One reply-quality decision was a near-miss on a single gate; it was re-examined only through a replication on 500 \emph{new} validation rows with unchanged thresholds, registered in advance.
+\textbf{Protocol.} Acceptance criteria were written down before each run: metric thresholds, a matched control run with the same number of steps on unfiltered data, and paired-bootstrap 95\% CIs. Checkpoints were selected on validation data, and each selected model was scored under the historical sealed-test protocol. One reply-quality decision was a near-miss on a single gate; it was re-examined only through a replication on 500 \emph{new} validation rows with unchanged thresholds, registered in advance.
 
 \textbf{Reference points.} We compare against a majority-class predictor and a single-task routing specialist that shares SentriFormer's pre-trained backbone but is fine-tuned only for routing (Table~\ref{tab:main}).
 
 \textbf{Metrics.} Classification is scored with accuracy, macro- and weighted-F1 and 15-bin expected calibration error (ECE); satisfaction additionally with within-one-star accuracy and MAE. Replies are scored with teacher-forced perplexity, ROUGE-L and distinct-$n$ on greedy generations, plus rule-based detectors for portal loops, broken links, generic phrasing and action words.
 
-\textbf{Implementation.} Table~\ref{tab:hp} gives the optimisation settings. Everything ran on one NVIDIA RTX~3060 Laptop GPU (6\,GB) with 16\,GB of RAM. Pre-training took 14.8\,h; each multi-task run took 0.5--1.2\,h with at most 2.5\,GB of VRAM.
+\textbf{Implementation.} Table~\ref{tab:hp} gives the optimisation settings. The historical runs used one NVIDIA RTX~3060 Laptop GPU (6\,GB) with 16\,GB of RAM. Pre-training took 14.8\,h; each multi-task run took 0.5--1.2\,h with at most 2.5\,GB of VRAM.
 
 \input{tables/tab_hparams}
 
@@ -197,7 +203,7 @@ Table~\ref{tab:main} gives the headline comparison. SentriFormer covers all thre
 \label{fig:pc}
 \end{figure}
 
-\textbf{Sentiment and satisfaction.} Sentiment is strong overall (88.1\%, macro-F1 0.758, CI 0.748--0.767), but weaker on the human-annotated subset (63.7\%), which comes from general emotional text rather than support messages. Satisfaction predictions concentrate on the dominant 1- and 5-star classes (Fig.~\ref{fig:cm}), giving 72.4\% exact and 82.0\% within-one-star accuracy. % R2.5
+\textbf{Sentiment and satisfaction.} Sentiment accuracy is higher overall (88.1\%, macro-F1 0.758, CI 0.748--0.767), but weaker on the human-annotated subset (63.7\%), which comes from general emotional text rather than support messages. Satisfaction predictions concentrate on the dominant 1- and 5-star classes (Fig.~\ref{fig:cm}), giving 72.4\% exact and 82.0\% within-one-star accuracy. % R2.5
 Of 16 two-star cases, none was correctly classified. The only two-star prediction was incorrect. Inverse-square-root weighting did not prevent this failure. Human-subset negative recall was 17.14\%. The 24.4-point gap between displayed overall and human sentiment accuracy combines domain and annotation differences.
 
 \begin{figure}[!t]
@@ -208,7 +214,7 @@ Of 16 two-star cases, none was correctly classified. The only two-star predictio
 \end{figure}
 
 \subsection{Stage-wise ablation}
-Table~\ref{tab:test} and Fig.~\ref{fig:hist} trace every stage on the sealed test. The routing specialist (79.2\%) is an upper reference: adding sentiment, satisfaction and generation to the same 11.65M parameters costs 5.4 routing points. Moving from SF-MT to SF-Ctx improves routing by +1.29 points (paired-bootstrap CI 1.14--1.42) and sentiment by +0.89 points (CI 0.66--1.13); the satisfaction change ($-$0.9 points) is not significant (CI $-$2.3 to +0.6). Training on cleaner, role-verified dialogue therefore improved the shared encoder for the classification tasks as well.
+Table~\ref{tab:test} and Fig.~\ref{fig:hist} trace every stage on the sealed test. The routing specialist scored 79.2\% versus 73.7\% for SF-Ctx. Several training choices differ. Moving from SF-MT to SF-Ctx improves routing by +1.29 points (paired-bootstrap CI 1.14--1.42) and sentiment by +0.89 points (CI 0.66--1.13); the satisfaction change ($-$0.9 points) is not significant (CI $-$2.3 to +0.6). These paired estimates describe the stage changes. They do not isolate the effect of role verification.
 
 \begin{figure}[!t]
 \centering
@@ -236,12 +242,12 @@ Table~\ref{tab:test} and Fig.~\ref{fig:hist} trace every stage on the sealed tes
 \subsection{RQ3: support-specific reply quality}
 Role-verified multi-turn context with the portal filter (SF-Ctx) cut portal-loop replies on the sealed multi-turn test from \textbf{31.3\% to 0.7\%}; human agents in the reference replies loop 15\% of the time. Distinct-2 rose from 0.209 to 0.235 and perplexity fell from 16.14 to 15.94. The reply filter of the final model was then evaluated against a control trained for the same number of steps without filtering (Fig.~\ref{fig:rq}). In the registered replication on 500 fresh validation rows:
 \begin{itemize}
-\item broken-link replies fell from 5.8\% to \textbf{0.4\%} (difference from the control: CI $-6.2$ to $-2.6$ points);
-\item generic phrasing fell from 25.8\% to \textbf{16.6\%} (CI $-12.6$ to $-5.8$ points);
+\item broken-link replies versus T4d fell from 5.8\% to \textbf{0.4\%} (difference from the control: CI $-6.2$ to $-2.6$ points);
+\item generic phrasing versus T4d fell from 25.8\% to \textbf{16.6\%} (CI $-12.6$ to $-5.8$ points);
 \item whole-reply generic text halved, from 14.8\% to 7.4\%;
-\item the action-word rate was unchanged (39.6\% $\rightarrow$ 40.2\%).
+\item the action-word change was inconclusive (39.6\% to 40.2\%, CI $-2.4$ to $+3.6$ points).
 \end{itemize}
-The classification heads moved by less than one point on validation (Table~\ref{tab:val}).
+The reported classification metrics changed by less than one percentage point versus SF-Ctx on validation (Table~\ref{tab:val}).
 
 \begin{figure}[!t]
 \centering
@@ -253,12 +259,12 @@ The classification heads moved by less than one point on validation (Table~\ref{
 \input{tables/tab_val}
 
 \subsection{What did not work}\label{sec:neg}
-Table~\ref{tab:neg} lists seven rejected interventions. Weight-space steering of individual neurons or LayerNorm biases, and MMI re-ranking~\cite{li2016diversity}, did not beat matched random controls; generic phrasing is a distributed property of the training data rather than of a few units. A PMI-based relevance filter~\cite{akama2020filtering} removed 64k more replies without a measurable gain. The urgency head beat the majority class in macro-F1 (0.376 vs.\ 0.148), but its MAE (0.691) was no better than predicting the mean (0.675). A linear probe on the encoder representations reached only 0.35 macro-F1, which points to the 932 available training labels rather than the model. We therefore exclude urgency from SentriFormer's supported outputs.
+Table~\ref{tab:neg} lists seven rejected interventions. Weight-space steering of individual neurons or LayerNorm biases, and MMI re-ranking~\cite{li2016diversity}, did not beat matched random controls; these tests did not establish a reliable neuron-level repair. A PMI-based relevance filter~\cite{akama2020filtering} removed 64k more replies without a measurable gain. The urgency head beat the majority class in macro-F1 (0.376 vs.\ 0.148), but its MAE (0.691) was no better than predicting the mean (0.675). A linear probe on the encoder representations reached only 0.35 macro-F1, which points to the 932 available training labels rather than the model. We therefore exclude urgency from SentriFormer's supported outputs.
 
 \input{tables/tab_neg}
 
 \subsection{Efficiency}
-On 30 benchmark complaint messages (4--58 words), all classification heads together take a median of 30.4\,ms on a laptop CPU (8 threads), and a full analysis with a drafted reply (16 words on average) takes 275\,ms (p95 502\,ms). At batch size one the CPU is faster than the GPU (59\,ms and 586\,ms), because kernel-launch overhead dominates a model this small. The checkpoint occupies 46.7\,MB.
+On 30 benchmark complaint messages (4--58 words), classification plus one generated token took a median of 30.4\,ms on a laptop CPU (8 threads), and a full analysis with a drafted reply (16 words on average) takes 275\,ms (p95 502\,ms). For this batch-one workload the CPU had lower medians than the RTX~3060 (59\,ms and 586\,ms). The checkpoint occupies 46.7\,MB.
 
 \begin{figure}[!t]
 \centering
@@ -269,10 +275,19 @@ On 30 benchmark complaint messages (4--58 words), all classification heads toget
 
 \FloatBarrier
 \section{Limitations and Future Work}
-Reply quality is measured with rule-based detectors and ROUGE-L; a blinded human evaluation of helpfulness is the most important next step. The reply-filtered final model was selected on validation data. Its classification heads match SF-Ctx within one point on validation, and the sealed-test numbers reported for classification are those of SF-Ctx. All runs use a single seed. Sentiment labels are mostly teacher-generated, satisfaction labels come from e-commerce surveys, and urgency could not be learned from the available labels. De-duplication is exact-hash only, and the Twitter corpus is licensed for non-commercial use. Future work will merge legacy categories into a hierarchical routing taxonomy, collect human-labelled urgency and reply-quality data, ground replies in policy documents through retrieval, and compare against classical bag-of-words classifiers and fine-tuned pre-trained encoders on the same splits.
+Reply quality is measured with rule-based detectors and ROUGE-L; a blinded human evaluation of helpfulness is the most important next step. The final model (T5a) was selected on validation data. SF-Ctx denotes T4d. Its classification heads match SF-Ctx within one point on validation, and the sealed-test numbers reported for classification are those of SF-Ctx. The original runs use a single seed. Most sentiment labels are teacher-generated, satisfaction labels come from e-commerce surveys, and urgency could not be learned from the available labels. De-duplication is exact-hash only, and the Twitter corpus is licensed for non-commercial use. Future work will merge legacy categories into a hierarchical routing taxonomy, collect human-labelled urgency and reply-quality data, ground replies in policy documents through retrieval, and compare against classical bag-of-words classifiers and fine-tuned pre-trained encoders on the same splits.
+
+\begingroup\color{blue!60!black}
+\subsection{Revision study: satisfaction and shared gradients}
+The RTX~3050 revision used 3,533,185 reconstructed rows versus 3,538,711 historically. We evaluated frozen T5a features on survey data (14,959 training and 831 validation examples). Stricter normalization flagged 39 validation texts matching training. Historical checkpoint exposure to these examples cannot be ruled out. These exploratory results are separate from the original evaluation. For 258 conflicting training keys, 208 included identical remarks with different scores. Survey dates do not establish whether resolution preceded rating.
+
+With three seeds, adjusting logits by the training prior raised mean validation macro-F1 from 0.299 to 0.355 at the selected coefficient 0.80. Accuracy fell from 71.1\% to 62.0\%. The paired interval for the macro-F1 difference versus the deployed head included zero. Only 17 cases had two stars. In five grouped training folds, inverse square-root weighting ranked first for macro-F1 (0.448, fold SD 0.010). This change in ranking limits claims of superiority.
+
+Across 24 training batch draws, routing and generation gradients on shared parameters had negative cosine in 14 draws (mean $-0.0022$). This measures local alignment. Matched training comparisons are needed to establish transfer effects.
+\endgroup
 
 \section{Conclusion}
-A single 11.65M-parameter Transformer trained from scratch on public support data can route complaints (73.7\% over 33 labels; 85.0\% under the post-hoc grouping), estimate sentiment and satisfaction, and draft replies in about a quarter of a second on a CPU. The largest gains came from decisions about data and objectives rather than architecture: avoiding weighted label smoothing, verifying speaker roles, adding conversational context and filtering redirect and broken-link replies. A pre-registered protocol with matched controls separated real gains from noise and also surfaced failures, such as encoder drift and an unlearnable urgency signal, that might otherwise have gone unreported.
+SentriFormer combines routing, sentiment, satisfaction and reply drafting in 11.65M parameters. Historical routing accuracy was 73.7\% across 33 labels. The exploratory 24-family grouping yielded 85.0\%. Controlled evaluation of human usefulness and replication across full training seeds remain necessary.
 
 \section*{Acknowledgment}
 The authors thank Prof.\ Syeeda Mujeebunnisa for her guidance and BMS College of Engineering, Bengaluru, for providing the facilities used in this work.
@@ -323,8 +338,9 @@ Virtual currency & MONEY\_TRANSFER & 0.0000 & 0.0000 & 0.0000 & 2 \\
 \bottomrule
 \end{tabular}
 \end{table*}
-\FloatBarrier
 \bibliographystyle{IEEEtran}
+\begingroup\raggedright\noindent
 \bibliography{references}
+\endgroup
 
 \end{document}

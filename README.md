@@ -10,11 +10,13 @@ Each project has a research paper (IEEE two-column) in [`research_publications/`
 
 ## ICRFCS-2027 Research Revision
 
+[Phase 5C validation and deployment results](camera_ready_revision/phase_5c/README.md) include matched frozen heads, grouped cross-validation, local Qwen comparisons, CPU and GPU timings, and [Phase 6 return instructions](camera_ready_revision/phase_5c/README.md#phase-6-integration). The [active blind study](http://localhost:8080/projects/6/data) uses 150 selected complaints. The [reply study](camera_ready_revision/phase_5c/human_reply_evaluation/README.md) is waiting for all five drafts per context. No Phase 6 findings have been assumed.
+
 Paper **ICRFCS-486** is under revision following 11 reviewer comments. The core corpus has been reconstructed and checked. Historical model scores below refer to the original research splits. Five reporting corrections are complete in the [camera-ready working copy](camera_ready_revision/phase_4/manuscript/main.pdf). Six comments remain open. See the [Phase 4 quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [annotation and training instructions](camera_ready_revision/phase_4/training_readiness.md).
 
-**[View Detailed Reviewer Responses and Research Progress](./REVIEWER_RESPONSES.md)**
+**[Research progress](RESEARCH_PROGRESS.md) | [Detailed reviewer responses](REVIEWER_RESPONSES.md)**
 
-[Compliance dashboard](./REVIEWER_RESPONSES.md#reviewer-compliance-dashboard) ? [Reviewer 1](./REVIEWER_RESPONSES.md#reviewer-1) ? [Reviewer 2](./REVIEWER_RESPONSES.md#reviewer-2) ? [Reproduction](./REVIEWER_RESPONSES.md#reproducibility-and-experimental-evidence) ? [Remaining work](./REVIEWER_RESPONSES.md#remaining-research-and-implementation-tasks)
+[Compliance dashboard](./REVIEWER_RESPONSES.md#reviewer-compliance-dashboard) | [Reviewer 1](./REVIEWER_RESPONSES.md#reviewer-1) | [Reviewer 2](./REVIEWER_RESPONSES.md#reviewer-2) | [Reproduction](./REVIEWER_RESPONSES.md#reproducibility-and-experimental-evidence) | [Remaining work](./REVIEWER_RESPONSES.md#remaining-research-and-implementation-tasks)
 
 | Area | Revision status |
 |---|---|
@@ -23,7 +25,7 @@ Paper **ICRFCS-486** is under revision following 11 reviewer comments. The core 
 | Dataset recovery | Four core inputs available, historical splits and earlier checkpoints missing |
 | Dataset preprocessing | Complete, 12 core Parquet files |
 | Dataset quality validation | Full scan complete, 419 exact train–test texts need review |
-| Model improvement | On hold pending data and annotation checks |
+| Model improvement | Frozen encoder comparisons complete, full training results pending |
 | Baseline comparisons | Matched pretrained comparisons pending |
 | Human evaluation | Single-rater sentiment interface ready, human ratings and separate reply review pending |
 | Camera-ready manuscript | Separate eight-page PDF compiled with 24 references |

@@ -2,7 +2,7 @@
 import os,json,csv
 from pathlib import Path
 P=Path(__file__).parent
-V=Path('docs/reviewer_revision/phase_4')
+V=Path('docs/reviewer_revision/figures')
 V.mkdir(exist_ok=True,parents=True)
 os.environ['MPLCONFIGDIR']=str(Path('private/phase4/mpl').resolve())
 import matplotlib

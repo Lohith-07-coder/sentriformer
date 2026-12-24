@@ -1,0 +1,206 @@
+{
+  "cardiff": {
+    "dissent": 7,
+    "Negative": {
+      "n": 42,
+      "silver": 25,
+      "acceptance_rate": 0.5952380952380952,
+      "rejection_rate": 0.40476190476190477,
+      "confidence": [
+        12,
+        19,
+        11
+      ],
+      "mean": 0.7761259490535373,
+      "disagreement": 5,
+      "ambiguous": 17,
+      "abstain": 0,
+      "flags": {
+        "weak score": 12,
+        "mixed cue": 8,
+        "split vote": 5,
+        "high entropy": 1
+      }
+    },
+    "Neutral": {
+      "n": 29,
+      "silver": 1,
+      "acceptance_rate": 0.034482758620689655,
+      "rejection_rate": 0.9655172413793104,
+      "confidence": [
+        13,
+        13,
+        3
+      ],
+      "mean": 0.7187861748810472,
+      "disagreement": 25,
+      "ambiguous": 25,
+      "abstain": 3,
+      "flags": {
+        "weak score": 20,
+        "split vote": 25,
+        "high entropy": 9,
+        "mixed cue": 3
+      }
+    },
+    "Positive": {
+      "n": 29,
+      "silver": 15,
+      "acceptance_rate": 0.5172413793103449,
+      "rejection_rate": 0.48275862068965514,
+      "confidence": [
+        5,
+        4,
+        20
+      ],
+      "mean": 0.8493838084155115,
+      "disagreement": 13,
+      "ambiguous": 12,
+      "abstain": 2,
+      "flags": {
+        "split vote": 13,
+        "weak score": 7,
+        "high entropy": 3,
+        "mixed cue": 2
+      }
+    }
+  },
+  "qwen": {
+    "dissent": 27,
+    "Negative": {
+      "n": 66,
+      "silver": 25,
+      "acceptance_rate": 0.3787878787878788,
+      "rejection_rate": 0.6212121212121212,
+      "confidence": [
+        0,
+        13,
+        53
+      ],
+      "mean": 0.9303030303030303,
+      "disagreement": 29,
+      "ambiguous": 40,
+      "abstain": 1,
+      "flags": {
+        "weak score": 22,
+        "split vote": 29,
+        "mixed cue": 9,
+        "high entropy": 5
+      }
+    },
+    "Neutral": {
+      "n": 14,
+      "silver": 1,
+      "acceptance_rate": 0.07142857142857142,
+      "rejection_rate": 0.9285714285714286,
+      "confidence": [
+        7,
+        6,
+        1
+      ],
+      "mean": 0.6892857142857143,
+      "disagreement": 10,
+      "ambiguous": 12,
+      "abstain": 1,
+      "flags": {
+        "split vote": 10,
+        "weak score": 12,
+        "high entropy": 4,
+        "mixed cue": 2
+      }
+    },
+    "Positive": {
+      "n": 20,
+      "silver": 15,
+      "acceptance_rate": 0.75,
+      "rejection_rate": 0.25,
+      "confidence": [
+        0,
+        7,
+        13
+      ],
+      "mean": 0.9025,
+      "disagreement": 4,
+      "ambiguous": 2,
+      "abstain": 3,
+      "flags": {
+        "split vote": 4,
+        "weak score": 5,
+        "high entropy": 4,
+        "mixed cue": 2
+      }
+    }
+  },
+  "bertweet": {
+    "dissent": 8,
+    "Negative": {
+      "n": 46,
+      "silver": 25,
+      "acceptance_rate": 0.5434782608695652,
+      "rejection_rate": 0.4565217391304348,
+      "confidence": [
+        7,
+        9,
+        30
+      ],
+      "mean": 0.878897021646085,
+      "disagreement": 9,
+      "ambiguous": 20,
+      "abstain": 1,
+      "flags": {
+        "weak score": 16,
+        "mixed cue": 9,
+        "split vote": 9,
+        "high entropy": 4
+      }
+    },
+    "Neutral": {
+      "n": 24,
+      "silver": 1,
+      "acceptance_rate": 0.041666666666666664,
+      "rejection_rate": 0.9583333333333334,
+      "confidence": [
+        12,
+        4,
+        8
+      ],
+      "mean": 0.7648789870242277,
+      "disagreement": 20,
+      "ambiguous": 20,
+      "abstain": 3,
+      "flags": {
+        "weak score": 15,
+        "split vote": 20,
+        "high entropy": 4,
+        "mixed cue": 2
+      }
+    },
+    "Positive": {
+      "n": 30,
+      "silver": 15,
+      "acceptance_rate": 0.5,
+      "rejection_rate": 0.5,
+      "confidence": [
+        4,
+        3,
+        23
+      ],
+      "mean": 0.9054328282674153,
+      "disagreement": 14,
+      "ambiguous": 14,
+      "abstain": 1,
+      "flags": {
+        "split vote": 14,
+        "weak score": 8,
+        "high entropy": 5,
+        "mixed cue": 2
+      }
+    }
+  },
+  "neutral_unanimous": {
+    "n": 4,
+    "flags": {
+      "weak score": 3
+    }
+  }
+}

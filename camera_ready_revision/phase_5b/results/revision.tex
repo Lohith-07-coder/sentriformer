@@ -1,0 +1,8 @@
+﻿\begingroup\color{blue!60!black}
+\subsection{Revision study: satisfaction and shared gradients}
+On a reconstructed validation split, we evaluated the frozen T5a encoder after removing conflicting survey keys (14,959 training and 831 validation examples). Historical checkpoint exposure to these examples cannot be ruled out. These exploratory results are separate from the original evaluation. For 258 conflicting training keys, 208 included identical remarks with different scores. Survey dates do not establish whether resolution preceded rating.
+
+Across three head seeds, cross-entropy achieved mean macro-F1 0.299 and accuracy 71.1\%. Subtracting $0.80\log p_{\rm train}(y)$ from its logits maximized validation macro-F1 (0.355, seed SD 0.006), but reduced accuracy to 62.0\%. The deployed head scored 0.331 macro-F1. A paired validation bootstrap interval for the adjusted minus deployed difference included zero ($-0.003$ to $0.055$), before correcting for selection. Ordinal thresholds gave the highest two-star F1 (0.101). Only 17 validation cases had two stars.
+
+Across 24 training batch draws, routing and generation gradients on shared parameters had negative cosine in 14 draws (mean $-0.0022$). This measures local alignment. Matched training comparisons are needed to establish transfer effects.
+\endgroup

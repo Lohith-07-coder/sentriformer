@@ -1,0 +1,25 @@
+{
+  "removed": 258,
+  "distinct_keys": 258,
+  "retained_candidate_rating": {
+    "5": 158,
+    "1": 35,
+    "4": 41,
+    "3": 14,
+    "2": 10
+  },
+  "raw_ratings": {
+    "5": 6666,
+    "4": 869,
+    "3": 152,
+    "1": 415,
+    "2": 51
+  },
+  "involving_two": 36,
+  "literal_conflict": 208,
+  "near_retained": 119,
+  "cross_category": 217,
+  "survey_relative_to_response": {
+    "same day": 8153
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "mode": "M0",
+    "specialist": null,
+    "steps": 6,
+    "examples": 160,
+    "seconds": 1.802088399999775,
+    "peak_MiB": 362.5322265625,
+    "examples_s": 88.7858775407577
+  },
+  {
+    "mode": "M1",
+    "specialist": null,
+    "steps": 6,
+    "examples": 160,
+    "seconds": 1.0623081999947317,
+    "peak_MiB": 362.16455078125,
+    "examples_s": 150.61542403682236
+  },
+  {
+    "mode": "M2",
+    "specialist": null,
+    "steps": 6,
+    "examples": 160,
+    "seconds": 1.005448299983982,
+    "peak_MiB": 436.07421875,
+    "examples_s": 159.13299570206544
+  },
+  {
+    "mode": "M3",
+    "specialist": null,
+    "steps": 6,
+    "examples": 160,
+    "seconds": 1.3383428000379354,
+    "peak_MiB": 362.5322265625,
+    "examples_s": 119.55083555234488
+  },
+  {
+    "mode": "M4",
+    "specialist": "routing",
+    "steps": 6,
+    "examples": 96,
+    "seconds": 0.4009411000297405,
+    "peak_MiB": 256.91259765625,
+    "examples_s": 239.43666536775362
+  },
+  {
+    "mode": "M4",
+    "specialist": "csat",
+    "steps": 6,
+    "examples": 48,
+    "seconds": 0.39920909999636933,
+    "peak_MiB": 206.8046875,
+    "examples_s": 120.23774007265
+  },
+  {
+    "mode": "M4",
+    "specialist": "reply",
+    "steps": 6,
+    "examples": 48,
+    "seconds": 0.9474301000009291,
+    "peak_MiB": 325.52490234375,
+    "examples_s": 50.66336819988401
+  }
+]

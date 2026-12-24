@@ -35,7 +35,7 @@ class API:
         projects=[p for p in self.all('projects/') if p['title']==title]
         check(len(projects)<=1,'Multiple matching projects. Resolve manually.')
         xml=(HERE/'sentiment_interface.xml').read_text(encoding='utf8')
-        desc={'pilot':'Blind pilot. Label all 50 independently before the main study.','main':'Blind single-rater evaluation. Keep judgments independent of model output.','training':'Training only. AI suggestions require review and independent validation.','repeat':'Blind consistency check. Do not consult the first round.'}.get(stage,'Synthetic integration check')
+        desc={'reduced':'Exploratory blind study. Rate once here only. Leave the original main study untouched.','audit':'Independent training quality review. No model suggestions.','difficult':'Separate training review only. Do not submit duplicates in Project 3.','pilot':'Blind pilot. Label all 50 independently before the main study.','main':'Blind single-rater evaluation. Keep judgments independent of model output.','training':'Training only. AI suggestions require review and independent validation.','repeat':'Blind consistency check. Do not consult the first round.'}.get(stage,'Synthetic integration check')
         if not projects:
             project=self.call('projects/','POST',json={'title':title,'description':desc,'label_config':xml,'show_collab_predictions':False,'show_skip_button':True})
         else:project=self.call(f"projects/{projects[0]['id']}/")

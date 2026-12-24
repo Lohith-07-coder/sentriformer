@@ -1,6 +1,6 @@
 # SentriFormer — Research Revision and Reviewer Responses
 
-[Research information](#research-information) · [Architecture](#project-overview) · [Dashboard](#reviewer-compliance-dashboard) · [Reviewer 1](#reviewer-1) · [Reviewer 2](#reviewer-2) · [Progress](#research-revision-progress) · [Reproduction](#reproducibility-and-experimental-evidence) · [Tasks](#remaining-research-and-implementation-tasks)
+[Research progress](RESEARCH_PROGRESS.md) | [Research information](#research-information) · [Architecture](#project-overview) · [Dashboard](#reviewer-compliance-dashboard) · [Reviewer 1](#reviewer-1) · [Reviewer 2](#reviewer-2) · [Progress](#research-revision-progress) · [Reproduction](#reproducibility-and-experimental-evidence) · [Tasks](#remaining-research-and-implementation-tasks)
 
 ## Research Information
 
@@ -9,7 +9,7 @@
 | Field | Record |
 |---|---|
 | Venue | ICRFCS-2027, 4–6 February 2027, paper ICRFCS-486 |
-| Revision | Phase 4C ? 5 of 11 closed (R1.2?R1.6) ? 6 open (R1.1 and R2.1?R2.5) |
+| Revision | Phase 5C · 5 of 11 closed (R1.2–R1.6) · 6 open (R1.1 and R2.1–R2.5) |
 | Last updated | 24 December 2026 |
 | Objective | Route a complaint, estimate sentiment and satisfaction, and draft an agent response on modest hardware. |
 | Contribution | A shared model trained from scratch, a study of task interference and a closed-form repair for classification drift. |
@@ -84,17 +84,17 @@ flowchart LR
 
 | ID | Reviewer Request | Original Problem | Work Completed | Evidence | Remaining Work | Status |
 |---|---|---|---|---|---|---|
-| [R1.1](#r11) | Validate complaint labels independently | The binary teacher cannot assign neutral | Reconstructed provenance and opened two blind single-rater projects | [Evidence](camera_ready_revision/phase_4/sentiment_distribution.csv) | Collect, adjudicate and score independent ratings | 🟡 Partially completed |
+| [R1.1](#r11) | Validate complaint labels independently | The binary teacher cannot assign neutral | Activated the separate blind 150-record exploratory study | [Evidence](camera_ready_revision/phase_4/sentiment_distribution.csv) | Complete ratings, delayed repeat and weighted analysis | 🟡 Partially completed |
 | [R1.2](#r12) | Reconcile 31,912 and 28,907 pairs | Two populations share a dialogue label | Reconciled both historical populations in §VI | [Evidence](camera_ready_revision/phase_4/manuscript/main.tex) | None for this correction | 🟢 Completed |
 | [R1.3](#r13) | Explain the merged taxonomy | Post-hoc grouping was unclear | Added the post-hoc mapping and macro-F1 | [Evidence](camera_ready_revision/phase_4/manuscript/main.tex) | None for this correction | 🟢 Completed |
 | [R1.4](#r14) | Specify fitting and selection | Matrix orientation and sample sizes were unclear | Corrected Equation 3 and calibration description | [Evidence](camera_ready_revision/phase_4/manuscript/main.tex) | None for this correction | 🟢 Completed |
 | [R1.5](#r15) | Expose all 33 categories | The figure omits rare classes | Included all 33 historical rows in the PDF | [Evidence](camera_ready_revision/phase_4/routing_distribution.csv) | None for this correction | 🟢 Completed |
 | [R1.6](#r16) | Limit the bibliography to 25 | 40 distinct cited works | Verified 24 rendered references | [Evidence](camera_ready_revision/phase_4/reference_checks.json) | None for this correction | 🟢 Completed |
-| [R2.1](#r21) | Compare methods for reducing interference | Only fixed task weighting was evaluated | Traced historical stage losses | [Source](sentriformer/wsp/train_v2.py) | Run matched alternatives | 🔴 Pending implementation |
-| [R2.2](#r22) | Obtain blinded expert ratings | Automatic proxies cannot establish usefulness | Prepared blinded forms and tested agreement code | [Source](sentriformer/wsp_runs/t5/t5a_retest.json) | Recruit and collect ratings | 🔵 Investigation completed |
-| [R2.3](#r23) | Benchmark comparable pretrained systems | No matched predictive comparison | Separated latency evidence from quality claims | [Source](research_publications/_runs/latency_benchmark.json) | Fine-tune and compare baselines | 🔴 Pending implementation |
-| [R2.4](#r24) | Quantify training variability | All recorded configurations use seed 0 | Audited configurations and missing checkpoints | [Source](sentriformer/wsp_runs/train/) | Recover initialization and repeat | ⚪ Blocked by missing dependencies |
-| [R2.5](#r25) | Explain and mitigate two-star collapse | Two-star recall was zero | Measured rating skew and prepared five controls | [Evidence](camera_ready_revision/phase_4/csat_experiments.json) | Run controlled comparisons | 🟡 Partially completed |
+| [R2.1](#r21) | Compare methods for reducing interference | Only fixed task weighting was evaluated | Measured 24 gradient draws and smoke-tested M0 through M4 | [Evidence](camera_ready_revision/phase_5b/gradient_analysis/README.md) | Run matched quality comparisons | 🟡 Partially completed |
+| [R2.2](#r22) | Obtain blinded expert ratings | Automatic proxies cannot establish usefulness | Created blind five-draft project and rating rubric | [Rubric](camera_ready_revision/phase_5c/human_reply_evaluation/README.md) | Complete five-way sets and collect expert ratings | 🔵 Investigation completed |
+| [R2.3](#r23) | Benchmark comparable pretrained systems | No matched predictive comparison | Ran sparse, matched frozen and local zero-shot baselines | [Evidence](camera_ready_revision/phase_5c/README.md) | Complete matched fine-tuning | 🟡 Partially completed |
+| [R2.4](#r24) | Quantify training variability | All recorded configurations use seed 0 | Three independent head seeds with paired intervals | [Evidence](camera_ready_revision/phase_5b/results/statistics.json) | Full-model repeats and exposure-controlled initialization | 🟡 Partially completed |
+| [R2.5](#r25) | Explain and mitigate two-star collapse | Two-star recall was zero | Ran matched heads and grouped five-fold validation | [Evidence](camera_ready_revision/phase_5c/csat_cross_validation/table.md) | Independent validation and improved minority precision | 🟡 Partially completed |
 
 **Shared historical setup.** Unless specified otherwise, model results below use [T4d test metrics](sentriformer/wsp_runs/eval_full/T4d_test/metrics.json) on the original September corpus. The [T4d run](sentriformer/wsp_runs/train/T4d/config.json) used seed 0, backbone/head learning rates of 0.00003/0.0003 and a 10,000-step budget. The [paper, §V](research_publications/SentriFormer_Paper/main.tex) reports an RTX 3060 Laptop GPU with 6 GB for original experiments. This differs from the revision machine. No figures below establish new model performance.
 
@@ -124,7 +124,7 @@ Phase 4 cross-check — The archived supports confirm 102 correct out of 595 hum
 
 #### 5. Changes Implemented
 
-Reconstructed provenance and opened two blind single-rater projects. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
+Activated the separate blind 150-record exploratory study. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
 
 **Phase 4B update.** The [single-human protocol](camera_ready_revision/phase_4b/label_studio/README.md) uses two blind projects. The [repeat utility](camera_ready_revision/phase_4b/label_studio/repeat_study.py) will re-key 100 main items after a seven-day delay and measure raw agreement and nominal Cohen’s κ. This measures within-person consistency. It cannot demonstrate independent human agreement. No spreadsheet choices or AI suggestions were imported.
 
@@ -138,7 +138,7 @@ A blinded complaint sample stratified by source and predicted class can expose n
 |---|---|---|
 | [sentiment_audit_template.csv](camera_ready_revision/phase_2b/human_eval_templates/sentiment_audit_template.csv) | Separated provenance and prepared an audit form | Validate complaint labels independently |
 | [aux_data_report.json](sentriformer/wsp_runs/data/aux_data_report.json) | Reviewed, unchanged | Trace the original evidence |
-| [sentiment_distribution.csv](camera_ready_revision/phase_4/sentiment_distribution.csv) | Reconstructed provenance and opened two blind single-rater projects | Phase 4 verification |
+| [sentiment_distribution.csv](camera_ready_revision/phase_4/sentiment_distribution.csv) | Activated the separate blind 150-record exploratory study | Phase 4 verification |
 | [Label Studio workflow](camera_ready_revision/phase_4b/label_studio/README.md) | Single-rater workflow and verification | Document what this study can establish |
 
 #### 8. Experimental Setup
@@ -665,10 +665,10 @@ Publish configurations, per-task metrics, seed variability and compute budgets f
 
 #### 15. Current Status
 
-🔴 Pending implementation
+**Partially completed, Phase 5B.** Measured 24 gradient draws and smoke-tested M0 through M4. Run matched quality comparisons. [Current evidence](camera_ready_revision/phase_5b/gradient_analysis/README.md). Earlier design notes above describe the previous phase.
+
 
 <a id="r22"></a>
-
 ### R2.2 — Human expert evaluation of generated replies
 
 #### 1. Reviewer Request
@@ -689,7 +689,7 @@ Reviewed validation outputs, separated urgency annotations from reply assessment
 
 #### 5. Changes Implemented
 
-Prepared blinded forms and tested agreement code. **Pending work** — recruit and collect ratings.
+Created blind five-draft project and rating rubric. **Pending work** — recruit and collect ratings.
 
 **Phase 4B update.** The [local interface](camera_ready_revision/phase_4b/label_studio/sentiment_interface.xml) collects customer sentiment only. It does not collect assessments of generated replies. The blinded reply templates remain separate. No expert reply ratings or multi-human reliability results exist. A dedicated study with qualified raters is still required.
 
@@ -701,7 +701,7 @@ Blind system identity, randomize response order and separate the key from rating
 
 | File | Modification | Purpose |
 |---|---|---|
-| [compute_inter_rater_agreement.py](camera_ready_revision/phase_2b/scripts/compute_inter_rater_agreement.py) | Prepared blinded forms and tested agreement code | Obtain blinded expert ratings |
+| [compute_inter_rater_agreement.py](camera_ready_revision/phase_2b/scripts/compute_inter_rater_agreement.py) | Created blind five-draft project and rating rubric | Obtain blinded expert ratings |
 | [t5a_retest.json](sentriformer/wsp_runs/t5/t5a_retest.json) | Reviewed, unchanged | Trace the original evidence |
 | [Label Studio workflow](camera_ready_revision/phase_4b/label_studio/README.md) | Single-rater workflow and verification | Document what this study can establish |
 
@@ -808,10 +808,10 @@ Verify identical examples, label maps and metrics plus comparable resource measu
 
 #### 15. Current Status
 
-🔴 Pending implementation
+**Partially completed, Phase 5B.** Ran sparse baselines and prepared DistilBERT and conditional T5. Complete pretrained comparisons. [Current evidence](camera_ready_revision/phase_5b/classical_baselines/run_sparse.py). Earlier design notes above describe the previous phase.
+
 
 <a id="r24"></a>
-
 ### R2.4 — Multiple random seeds and reproducibility
 
 #### 1. Reviewer Request
@@ -878,10 +878,10 @@ Archive at least three distinct seed runs per selected method, their scores and 
 
 #### 15. Current Status
 
-⚪ Blocked by missing dependencies
+**Partially completed, Phase 5B.** Three independent head seeds with paired intervals. Full-model repeats and exposure-controlled initialization. [Current evidence](camera_ready_revision/phase_5b/results/statistics.json). Earlier design notes above describe the previous phase.
+
 
 <a id="r25"></a>
-
 ### R2.5 — Two-star satisfaction prediction failure
 
 #### 1. Reviewer Request
@@ -951,7 +951,7 @@ Require matched confusion matrices, per-star scores and uncertainty before claim
 
 #### 15. Current Status
 
-🟡 Partially completed
+**Partially completed, Phase 5B.** Verified T5a and completed 24 frozen-head fits plus a prior sweep. Independent validation and improved minority precision. [Current evidence](camera_ready_revision/phase_5b/logit_adjustment/README.md). Earlier design notes above describe the previous phase.
 
 ## Research Revision Progress
 
@@ -1009,7 +1009,7 @@ The [cleaner](sentriformer/corpus/cleaner.py) unescapes HTML, normalizes Unicode
 
 The builder now checks the narrative header, uses repository-relative paths, supports [local Bitext](sentriformer/corpus/extract_bitext.py), streams [CFPB chunks](sentriformer/corpus/extract_cfpb.py), stabilizes nullable string columns and keeps local statistics separate. [Core checks](camera_ready_revision/phase_2/scripts/check_core.py) read all 12 files and verified counts, split fields, required nonempty values and CSAT bounds.
 
-![December corpus split counts](docs/reviewer_revision/splits.png)
+![December corpus split counts](docs/reviewer_revision/figures/splits.png)
 
 *Figure 5. Record counts from the [local build summary](docs/reviewer_revision/verification.json). The canonical splits contain 3,179,966 training, 176,323 validation and 176,896 test rows.*
 
@@ -1043,6 +1043,37 @@ On 24 December 2026 the [local ensemble](camera_ready_revision/phase_4b/label_st
 Only unanimous votes with all scores at least 0.70, both normalized classifier entropies at most 0.75 and no mixed or sarcasm flags qualified. This produced 41 provisional AI silver labels (25 negative, 15 positive, one neutral), 54 ambiguous decisions and five abstentions. Selection sharply reduces neutral coverage. No silver label was accepted for training. Review 59 uncertain cases and audit 10 randomly sampled candidates separately. Scores and thresholds are exploratory. Qwen reports its own confidence.
 
 R1.1 remains partial. The 500-record blind study, delayed repeat, separate development validation and weighted human comparison remain necessary. The [150-record alternative](camera_ready_revision/phase_4b/label_studio/reduced_validation_protocol.md) is a proposal only. One person's repeat ratings measure consistency within that person. R2.2 still requires blinded expert ratings of generated replies. Training votes supply no evidence for that request.
+
+### Phase 5A · 24 December 2026 · current status supersedes earlier plans
+
+**R1.1 remains open.** The active [reduced study](camera_ready_revision/phase_4b/label_studio/reduced_validation_protocol.md) uses 150 of 500 unique complaints across 20 strata. It replaces the previous collection plan for exploratory analysis. The original project is frozen. Estimated weighted precision is ±9.31 percentage points for an overall proportion. One annotator cannot establish inter-rater reliability. Complete the delayed repeat, class coverage check and weighted evaluation. R2.2 requires separate expert reply judgments.
+
+Only four of 100 training examples had unanimous neutral votes and three failed the confidence floor. There were 27 Qwen-only, eight BERTweet-only and seven Cardiff-only dissenting votes. No model is a reference standard. Selective Qwen inference took 21.81 s versus 54.10 s for all three, with 40 versus 100 Qwen calls. This is a single warm timing run. Accuracy and development calibration are pending. No additional labels were accepted.
+
+**R2.5 remains partial.** Seven [validation comparisons](camera_ready_revision/phase_5a/README.md) used a new frozen MiniLM encoder, seed 486. The best macro-F1 rose from 0.2988 to 0.3373 but two-star recall was still zero. Full log-prior adjustment recovered four of 17 cases with precision 0.0476 and accuracy 0.5271. This does not reproduce the historical checkpoint or resolve the original failure. No sealed-test performance was accessed. R2.1, R2.3 and R2.4 require matched runs, baselines and repeated seeds.
+
+### Phase 5B | Current evidence, 24 December 2026
+
+The [results and methods](camera_ready_revision/phase_5b/README.md) supersede earlier phase plans. Five corrections remain closed. Six research requirements remain open. The [revised manuscript, page 6](camera_ready_revision/phase_4/manuscript/main.pdf#page=6) highlights the new validation-only findings.
+
+- **R2.1.** The fixed-weight trainer lacked alternatives. On T5a, 14 of 24 routing/reply gradient cosines were negative but the mean was only -0.00221. [Five strategies](camera_ready_revision/phase_5b/results/smoke.json) passed bounded optimizer tests. Compare quality across seeds before claiming transfer. The binary teacher probe is diagnostic only.
+- **R2.3.** The earlier latency comparison lacked matched predictive metrics. New logistic regression achieved 69.56% routing accuracy on 9,913 sampled validation examples versus 73.01% for deployed T5a. Exposure differs. The 74.6% claim remains unverified. [Pretrained runs](camera_ready_revision/phase_5b/configurations/README.md) remain pending.
+- **R2.4.** The original training schedule used seed zero. [Three head seeds and 2,000 paired resamples](camera_ready_revision/phase_5b/results/statistics.json) quantify separate sources of variation. They cannot recover full-model variance or historical initialization.
+- **R2.5.** Frozen T5a CE scored .2987 macro F1, compared with .2988 for the earlier exploratory MiniLM run. Tau .80 scored .3555 but lost 9.11 accuracy points versus CE. CORAL achieved the highest two-star F1 (.1006). Just 17 two-star validation examples and [conflicting raw scores](camera_ready_revision/phase_5b/csat_experiments/quality.json) limit the conclusion. Historical exposure is unknown. No model was promoted.
+- **R1.1 and R2.2.** The blind human evaluation and independent expert reply assessment still require genuine judgments.
+
+### Phase 5C | Current publication evidence
+
+[Reproducibility manifest](camera_ready_revision/phase_5c/results/manifest.json) and [manuscript audit](camera_ready_revision/phase_5c/reproducibility/manuscript_audit.md). The eight-page working copy now distinguishes the historical timing protocol, T4d and T5a, the reconstructed cohorts and uncertainty in comparisons. Five corrections remain closed.
+
+| Request | Evidence obtained | Still required |
+|---|---|---|
+| R1.1 | All 50 pilot decisions validated. Seven-model scoring passed temporary fixture tests. | Complete 150 blind decisions and delayed repeat. Report actual human agreement and coverage. |
+| R2.1 | Verified the registered three-seed return schedule and tested the [integration utility](camera_ready_revision/phase_5c/phase6_integration/import_results.py). | Compare full matched optimizer runs. No remote metrics received. |
+| R2.2 | Created [Project 9](http://localhost:8080/projects/9/data) with randomized draft order support and explicit unverifiable factuality. | Obtain both remaining reply sets and blinded expert judgments. |
+| R2.3 | [Matched encoder comparison](camera_ready_revision/phase_5c/matched_encoder_comparison/table.md) and [local Qwen contrast](camera_ready_revision/phase_5c/results/routing_paired.json). The 100 sampled routing cases were all CFPB. | Complete pretrained fine-tuning. Avoid claiming general superiority from this prompt or source. |
+| R2.4 | Both encoders now have 0, 42 and 123 head seeds. All paired macro-F1 intervals include zero. | Verify returned full training seeds and historical exposure. |
+| R2.5 | Inverse square-root weighting ranked first in all five [training folds](camera_ready_revision/phase_5c/results/cv.json), mean macro F1 .4475, two-star recall .1611. Fixed adjustment improved recall to .3174 but reduced accuracy to .6867. | Independent data with sufficient minority support. Prior exposure and 39 stricter validation matches limit inference. |
 
 ## Reproducibility and Experimental Evidence
 
@@ -1124,5 +1155,6 @@ flowchart TD
 | 2026-12-22 | R1.1–R1.6, R2.5 | Executed Phase 4 quality checks, prepared private study and compiled revised manuscript | [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) · [build checks](camera_ready_revision/phase_4/manuscript_checks.json) | 5 closed, 6 open |
 | 2026-12-23 | R1.1, R2.2 | Set up single-rater blind collection and isolated training suggestions. Expert reply evaluation still outstanding. | [Phase 4B](camera_ready_revision/phase_4b/label_studio/README.md) | 5 closed, 6 open |
 | 2026-12-24 | R1.1, R2.2 | Verified 100 three-model decisions. Independent sentiment and expert reply ratings remain open. | [Ensemble](camera_ready_revision/phase_4b/label_studio/ensemble.py) | 5 closed, 6 open |
+| 2026-12-24 | R2.1, R2.3, R2.4, R2.5 | T5a diagnostics, frozen heads, sparse controls, three seeds and optimizer smoke tests | [Phase 5B](camera_ready_revision/phase_5b/README.md) | 5 closed, 6 open |
 
 For each subsequent run, add the date, dataset revision, checkpoint hash, seed, evaluation population and aggregate artifact before changing a status.

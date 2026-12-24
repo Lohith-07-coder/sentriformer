@@ -1,0 +1,9 @@
+{
+  "objective": "Rank by mean held-out macro F1 then lower MAE. Fixed prior coefficient 0.80 from Phase 5B, no fold tuning.",
+  "seed": 486,
+  "head_seeds": [
+    0,
+    42,
+    123
+  ]
+}
