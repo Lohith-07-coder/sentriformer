@@ -1,0 +1,26 @@
+<View style="max-width:900px;margin:0 auto;padding:18px;font-family:Segoe UI,sans-serif;color:#16334b">
+  <Header value="SentriFormer Research Annotation" size="2"/>
+  <View style="background:#edf5f7;border-left:4px solid #14796e;border-radius:8px;padding:18px;margin-bottom:20px">
+    <Header value="Customer complaint" size="4"/>
+    <Text name="complaint" value="$text" style="font-size:18px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere"/>
+  </View>
+  <Header value="1 · Customer sentiment" size="4"/>
+  <Choices name="sentiment" toName="complaint" choice="single" required="true" showInline="true" requiredMessage="Select the customer's sentiment.">
+    <Choice value="Positive" hotkey="1"/>
+    <Choice value="Negative" hotkey="2"/>
+    <Choice value="Neutral" hotkey="3"/>
+    <Choice value="Ambiguous" hotkey="4"/>
+    <Choice value="Unusable" hotkey="5"/>
+  </Choices>
+  <View style="margin:10px 0 18px;color:#476075;font-size:14px">
+    <Text name="hint" value="Mixed or uncertain stance → Ambiguous. No interpretable customer message → Unusable."/>
+  </View>
+  <Header value="2 · Confidence in your choice" size="4"/>
+  <Choices name="confidence" toName="complaint" choice="single" required="true" showInline="true">
+    <Choice value="High" hotkey="6"/>
+    <Choice value="Medium" hotkey="7"/>
+    <Choice value="Low" hotkey="8"/>
+  </Choices>
+  <Header value="3 · Notes (optional)" size="4"/>
+  <TextArea name="notes" toName="complaint" rows="3" maxSubmissions="1" placeholder="Brief reason only. Omit personal details."/>
+</View>
