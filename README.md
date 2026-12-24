@@ -10,7 +10,7 @@ Each project has a research paper (IEEE two-column) in [`research_publications/`
 
 ## ICRFCS-2027 Research Revision
 
-Paper **ICRFCS-486** is under revision following 11 reviewer comments. The core corpus has been reconstructed and checked. Historical model scores below refer to the original research splits. All reviewer responses remain open pending manuscript updates or additional evidence.
+Paper **ICRFCS-486** is under revision following 11 reviewer comments. The core corpus has been reconstructed and checked. Historical model scores below refer to the original research splits. Five reporting corrections are complete in the [camera-ready working copy](camera_ready_revision/phase_4/manuscript/main.pdf). Six comments remain open. See the [Phase 4 quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [annotation and training instructions](camera_ready_revision/phase_4/training_readiness.md).
 
 **[View Detailed Reviewer Responses and Research Progress](./REVIEWER_RESPONSES.md)**
 
@@ -22,11 +22,17 @@ Paper **ICRFCS-486** is under revision following 11 reviewer comments. The core 
 | Environment verification | Architecture, tokenizer and T5a inference passed |
 | Dataset recovery | Four core inputs available, historical splits and earlier checkpoints missing |
 | Dataset preprocessing | Complete, 12 core Parquet files |
-| Dataset quality validation | Structural checks passed, full review pending |
-| Model improvement | Experiments pending |
+| Dataset quality validation | Full scan complete, 419 exact train–test texts need review |
+| Model improvement | On hold pending data and annotation checks |
 | Baseline comparisons | Matched pretrained comparisons pending |
-| Human evaluation | Blank forms and agreement tools ready, ratings pending |
-| Camera-ready manuscript | Corrections identified, edits pending |
+| Human evaluation | Single-rater sentiment interface ready, human ratings and separate reply review pending |
+| Camera-ready manuscript | Separate eight-page PDF compiled with 24 references |
+
+## Local Label Studio
+
+For the single-annotator study, use the [one-click Windows launchers and guide](camera_ready_revision/phase_4b/label_studio/README.md). Run setup and import once on a new local installation with the private study files. On this workstation, double-click [start_label_studio.bat](camera_ready_revision/phase_4b/label_studio/start_label_studio.bat) and open [Label Studio](http://localhost:8080). The pilot contains 50 blind tasks and the main study contains 500. The 50 development records remain separate.
+
+The local benchmark produced 100 paired training suggestions. None were accepted or imported. Human sentiment results and expert reply ratings remain pending. All credentials, customer text, databases and exports must stay private.
 
 ## Results
 
@@ -105,7 +111,7 @@ The builder normalizes Unicode and whitespace, filters unusable text, removes no
 
 Rerunning replaces the local splits. Each of `train`, `val` and `test` produces JSONL and Parquet under `sentriformer/data/` and separate `classification_*`, `dialogue_*` and `csat_*` Parquet files under `sentriformer/data/supervised/`. See `sentriformer/data/corpus_stats_local.json` for counts and group overlap. The checked-in `corpus_stats.json` describes the original experiment.
 
-The December 22, 2026 rebuild produced **3,533,185 unique records** with zero group IDs shared across splits. Task subsets overlap, so their counts are not additive.
+The December 22, 2026 rebuild produced **3,533,185 distinct record IDs** with zero group IDs shared across splits. Task subsets overlap, so their counts are not additive.
 
 | Dataset | Train | Validation | Test |
 | --- | ---: | ---: | ---: |
@@ -126,3 +132,6 @@ The December 22, 2026 rebuild produced **3,533,185 unique records** with zero gr
 - There is no human evaluation of replies and no SentriMail user study. All runs use a single seed.
 - The urgency head is not learned (do not use it).
 - Some legacy figures and tables in `docs/reports/research_comparative_evaluation.md` and `sentriformer/results/research_plots/` (efficiency comparison fig4, department matrix fig5) use hard-coded values that were **not measured**. They are kept for history only; use the papers for verified numbers.
+
+For training-only suggestions, run [AI annotation](camera_ready_revision/phase_4b/label_studio/run_ai_annotation.bat) and open [Project 3](http://localhost:8080/projects/3/data). The [review guide](camera_ready_revision/phase_4b/label_studio/README.md#ai-prediction-review) covers checkpoint recovery and private CSV, JSON and Parquet exports. AI suggestions are excluded from human evaluation.
+For the three-model review queue, see [ensemble setup and blind evaluation safeguards](camera_ready_revision/phase_4b/label_studio/README.md#three-model-automation).

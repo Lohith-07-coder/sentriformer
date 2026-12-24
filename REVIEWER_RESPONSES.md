@@ -9,17 +9,17 @@
 | Field | Record |
 |---|---|
 | Venue | ICRFCS-2027, 4–6 February 2027, paper ICRFCS-486 |
-| Revision | 11 comments, Phase 3 core reconstruction complete, Phase 4 pending |
-| Last updated | 22 December 2026 |
+| Revision | Phase 4C ? 5 of 11 closed (R1.2?R1.6) ? 6 open (R1.1 and R2.1?R2.5) |
+| Last updated | 24 December 2026 |
 | Objective | Route a complaint, estimate sentiment and satisfaction, and draft an agent response on modest hardware. |
 | Contribution | A shared model trained from scratch, a study of task interference and a closed-form repair for classification drift. |
 | Parameters | 11,447,296 core and 11,654,698 unique with deployed heads |
 | [Original corpus](sentriformer/data/corpus_stats.json) | 3,538,711 records |
 | [Reconstructed corpus](docs/reviewer_revision/verification.json) | 3,533,185 records, 5,526 fewer |
 
-The authors supplied the venue, dates and reviewer scope, also recorded in the December 21 audit. The acceptance letter was unavailable for independent inspection. This public record summarizes concerns without reproducing correspondence. The [paper](research_publications/SentriFormer_Paper/paper.pdf) and [LaTeX](research_publications/SentriFormer_Paper/main.tex) remain unchanged. The audit baseline is repository commit `6fcabce`. No submission tag was established, so the change inventory below covers the observable revision work.
+The authors supplied the venue, dates and reviewer scope, also recorded in the December 21 audit. The acceptance letter was unavailable for independent inspection. This public record summarizes concerns without reproducing correspondence. The submitted [paper](research_publications/SentriFormer_Paper/paper.pdf) and [LaTeX](research_publications/SentriFormer_Paper/main.tex) remain unchanged. The audit baseline is repository commit `6fcabce`. No submission tag was established, so the change inventory below covers the observable revision work.
 
-**Evidence boundary.** Historical scores below come from saved experiment outputs. The December rebuild measures data preparation and engineering checks only. No model was scored on the rebuilt test set. All responses are drafts until manuscript integration and verification.
+**Evidence boundary.** Historical scores below come from saved experiment outputs. The December rebuild measures data preparation and engineering checks only. No model was scored on the rebuilt test set. The [revised working copy](camera_ready_revision/phase_4/manuscript/main.pdf) incorporates five verified reporting corrections. Formal submission and venue checks remain outstanding.
 
 ## Project Overview
 
@@ -48,8 +48,8 @@ flowchart LR
 | [Routing labels](sentriformer/data/supervised/classification_labels.json) | 33 in the trained model. The generic configuration defaults to 21. |
 | Original implementation | Span-corruption pretraining from scratch, supervised heads and reply fine-tuning, then joint optimization. [Training record](sentriformer/wsp_runs/WSP_FINAL_REPORT.md) |
 | Deployed implementation | T5a step 2,000. [Validation replication](sentriformer/wsp_runs/t5/t5a_retest.json) on 500 contexts, sampling state 113, recorded broken-link rates of 5.8% for T4d and 0.4% for T5a. |
-| Completed revision | Portable audit imports, recovery and agreement utilities, rebuilt core data, local checks and evidence tables. |
-| Proposed | Controlled training comparisons, independent human ratings and camera-ready edits. |
+| Completed revision | Portable imports, recovery, core reconstruction, full quality audit, blinded annotation package and a compiled manuscript copy. |
+| Proposed | Controlled training comparisons, independent human ratings and final submission checks. |
 
 ```mermaid
 flowchart LR
@@ -66,7 +66,7 @@ flowchart LR
 
 ## Reviewer Compliance Dashboard
 
-**11 total · 0 completed · 5 partially completed · 3 investigations completed · 2 pending implementation · 1 blocked.** All 11 remain open. 🟢 Completed requires the scientific evidence and manuscript change. 🟡 Partially completed indicates a concrete deliverable. 🔵 Investigation completed records a diagnosis only. 🔴 Pending implementation means the requested comparison has yet to run. ⚪ Blocked by missing dependencies identifies a specific unavailable input.
+**11 total · 5 completed · 2 partially completed · 1 investigation only · 2 pending implementation · 1 blocked.** Six remain open. 🟢 Completed requires the scientific evidence and manuscript change. 🟡 Partially completed indicates a concrete deliverable. 🔵 Investigation completed records a diagnosis only. 🔴 Pending implementation means the requested comparison has yet to run. ⚪ Blocked by missing dependencies identifies a specific unavailable input.
 
 ```mermaid
 flowchart LR
@@ -84,17 +84,17 @@ flowchart LR
 
 | ID | Reviewer Request | Original Problem | Work Completed | Evidence | Remaining Work | Status |
 |---|---|---|---|---|---|---|
-| [R1.1](#r11) | Validate complaint labels independently | The binary teacher cannot assign neutral | Separated provenance and prepared an audit form | [Source](sentriformer/wsp_runs/data/aux_data_report.json) | Obtain independent labels | 🟡 Partially completed |
-| [R1.2](#r12) | Reconcile 31,912 and 28,907 pairs | Two populations share a dialogue label | Reconciled authorship exclusions | [Source](sentriformer/wsp_runs/t4/data/build_report.json) | Correct table notes | 🟡 Partially completed |
-| [R1.3](#r13) | Explain the merged taxonomy | Post-hoc grouping was unclear | Published the complete mapping below | [Source](research_publications/_scripts/test_stats.py) | Disclose timing in paper | 🟡 Partially completed |
-| [R1.4](#r14) | Specify fitting and selection | Matrix orientation and sample sizes were unclear | Derived the stored-weight update | [Source](sentriformer/wsp_runs/e1/fit_report.json) | Correct Equation 3 | 🟡 Partially completed |
-| [R1.5](#r15) | Expose all 33 categories | The figure omits rare classes | Tabulated all saved class metrics | [Source](sentriformer/wsp_runs/eval_full/T4d_test/metrics.json) | Include appendix in paper | 🟡 Partially completed |
-| [R1.6](#r16) | Limit the bibliography to 25 | 40 distinct cited works | Counted citations and reviewed pruning plan | [Source](research_publications/SentriFormer_Paper/references.bib) | Prune and compile | 🔵 Investigation completed |
+| [R1.1](#r11) | Validate complaint labels independently | The binary teacher cannot assign neutral | Reconstructed provenance and opened two blind single-rater projects | [Evidence](camera_ready_revision/phase_4/sentiment_distribution.csv) | Collect, adjudicate and score independent ratings | 🟡 Partially completed |
+| [R1.2](#r12) | Reconcile 31,912 and 28,907 pairs | Two populations share a dialogue label | Reconciled both historical populations in §VI | [Evidence](camera_ready_revision/phase_4/manuscript/main.tex) | None for this correction | 🟢 Completed |
+| [R1.3](#r13) | Explain the merged taxonomy | Post-hoc grouping was unclear | Added the post-hoc mapping and macro-F1 | [Evidence](camera_ready_revision/phase_4/manuscript/main.tex) | None for this correction | 🟢 Completed |
+| [R1.4](#r14) | Specify fitting and selection | Matrix orientation and sample sizes were unclear | Corrected Equation 3 and calibration description | [Evidence](camera_ready_revision/phase_4/manuscript/main.tex) | None for this correction | 🟢 Completed |
+| [R1.5](#r15) | Expose all 33 categories | The figure omits rare classes | Included all 33 historical rows in the PDF | [Evidence](camera_ready_revision/phase_4/routing_distribution.csv) | None for this correction | 🟢 Completed |
+| [R1.6](#r16) | Limit the bibliography to 25 | 40 distinct cited works | Verified 24 rendered references | [Evidence](camera_ready_revision/phase_4/reference_checks.json) | None for this correction | 🟢 Completed |
 | [R2.1](#r21) | Compare methods for reducing interference | Only fixed task weighting was evaluated | Traced historical stage losses | [Source](sentriformer/wsp/train_v2.py) | Run matched alternatives | 🔴 Pending implementation |
 | [R2.2](#r22) | Obtain blinded expert ratings | Automatic proxies cannot establish usefulness | Prepared blinded forms and tested agreement code | [Source](sentriformer/wsp_runs/t5/t5a_retest.json) | Recruit and collect ratings | 🔵 Investigation completed |
 | [R2.3](#r23) | Benchmark comparable pretrained systems | No matched predictive comparison | Separated latency evidence from quality claims | [Source](research_publications/_runs/latency_benchmark.json) | Fine-tune and compare baselines | 🔴 Pending implementation |
 | [R2.4](#r24) | Quantify training variability | All recorded configurations use seed 0 | Audited configurations and missing checkpoints | [Source](sentriformer/wsp_runs/train/) | Recover initialization and repeat | ⚪ Blocked by missing dependencies |
-| [R2.5](#r25) | Explain and mitigate two-star collapse | Two-star recall was zero | Checked counts and current weighting | [Source](sentriformer/wsp_runs/eval_full/T4d_test/metrics.json) | Test imbalance treatments | 🔵 Investigation completed |
+| [R2.5](#r25) | Explain and mitigate two-star collapse | Two-star recall was zero | Measured rating skew and prepared five controls | [Evidence](camera_ready_revision/phase_4/csat_experiments.json) | Run controlled comparisons | 🟡 Partially completed |
 
 **Shared historical setup.** Unless specified otherwise, model results below use [T4d test metrics](sentriformer/wsp_runs/eval_full/T4d_test/metrics.json) on the original September corpus. The [T4d run](sentriformer/wsp_runs/train/T4d/config.json) used seed 0, backbone/head learning rates of 0.00003/0.0003 and a 10,000-step budget. The [paper, §V](research_publications/SentriFormer_Paper/main.tex) reports an RTX 3060 Laptop GPU with 6 GB for original experiments. This differs from the revision machine. No figures below establish new model performance.
 
@@ -120,9 +120,13 @@ Agreement with a teacher can inflate apparent generalization. Neutral labels ide
 
 Summed source counts in the auxiliary report and checked the origin-specific T4d confusion matrices.
 
+Phase 4 cross-check — The archived supports confirm 102 correct out of 595 human negative examples. The original teacher predictions are missing. The December study excludes training and validation text matches, but prior checkpoint exposure remains unknown.
+
 #### 5. Changes Implemented
 
-Separated provenance and prepared an audit form. **Pending work** — obtain independent labels.
+Reconstructed provenance and opened two blind single-rater projects. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
+
+**Phase 4B update.** The [single-human protocol](camera_ready_revision/phase_4b/label_studio/README.md) uses two blind projects. The [repeat utility](camera_ready_revision/phase_4b/label_studio/repeat_study.py) will re-key 100 main items after a seven-day delay and measure raw agreement and nominal Cohen’s κ. This measures within-person consistency. It cannot demonstrate independent human agreement. No spreadsheet choices or AI suggestions were imported.
 
 #### 6. Technical Decisions and Justification
 
@@ -134,6 +138,8 @@ A blinded complaint sample stratified by source and predicted class can expose n
 |---|---|---|
 | [sentiment_audit_template.csv](camera_ready_revision/phase_2b/human_eval_templates/sentiment_audit_template.csv) | Separated provenance and prepared an audit form | Validate complaint labels independently |
 | [aux_data_report.json](sentriformer/wsp_runs/data/aux_data_report.json) | Reviewed, unchanged | Trace the original evidence |
+| [sentiment_distribution.csv](camera_ready_revision/phase_4/sentiment_distribution.csv) | Reconstructed provenance and opened two blind single-rater projects | Phase 4 verification |
+| [Label Studio workflow](camera_ready_revision/phase_4b/label_studio/README.md) | Single-rater workflow and verification | Document what this study can establish |
 
 #### 8. Experimental Setup
 
@@ -147,24 +153,24 @@ Teacher shares were 315,694/341,451 (92.46%) in training and 17,441/20,453 (85.2
 
 | Metric or Feature | Original | Revised | Change |
 |---|---|---|---|
-| Label evidence | Mixed accuracy | Origin-specific metrics and blank form | No new annotations |
+| Revision evidence | No complaint audit | 50 pilot and 500 main web tasks for one rater | Human estimates pending |
 
 #### 11. Manuscript Changes
 
-§V, Tables III and VI and the sentiment confusion figure. Separate label sources and disclose the missing neutral class. **Not incorporated.**
+§V now discloses label provenance and §VI discusses the gap. Independent evidence remains outstanding. See [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) and [build checks](camera_ready_revision/phase_4/manuscript_checks.json).
 
 #### 12. Response to Reviewer
 
-**Draft.** We have separated the two sources and documented the teacher’s coverage limitation. Independent complaint annotations are still needed to estimate teacher error.
+**Draft.** We have clarified the binary teacher limitation and prepared a blinded complaint audit. Agreement and model comparisons await independent human ratings.
 
 #### 13. Remaining Work
 
-- [ ] Sample and redact complaints, obtain two independent ratings and adjudicate disagreements.
+- [ ] Complete the pilot and main ratings, then reassess 100 shuffled items after 7–14 days.
 - [ ] Obtain independent labels and verify the corresponding manuscript text.
 
 #### 14. Verification Criteria
 
-Publish sample counts, Cohen’s κ, confusion matrices and uncertainty by source, including neutral errors.
+Publish coverage, intra-rater κ, confusion matrices and uncertainty by source, including neutral errors. Disclose that independent multi-rater validation remains unavailable.
 
 #### 15. Current Status
 
@@ -190,9 +196,11 @@ A customer message used as an agent target changes the task and the denominator.
 
 Traced [role matching](sentriformer/wsp/build_t4_dialogue.py) and compared the saved [T3](sentriformer/wsp_runs/t4/eval/T3_test/metrics_numeric.json) and [T4d](sentriformer/wsp_runs/t4/eval/T4d_test/metrics_numeric.json) outputs.
 
+Phase 4 cross-check — The revised text separates the 49,866 preliminary December dialogue pairs from both archived populations and records 27 unmatched retained cases.
+
 #### 5. Changes Implemented
 
-Reconciled authorship exclusions. **Pending work** — correct table notes.
+Reconciled both historical populations in §VI. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
 
 #### 6. Technical Decisions and Justification
 
@@ -204,6 +212,7 @@ Retain both denominators and report input format. Filtering removes identified c
 |---|---|---|
 | [REVIEWER_RESPONSES.md](REVIEWER_RESPONSES.md) | Reconciled authorship exclusions | Reconcile 31,912 and 28,907 pairs |
 | [build_report.json](sentriformer/wsp_runs/t4/data/build_report.json) | Reviewed, unchanged | Trace the original evidence |
+| [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) | Reconciled both historical populations in §VI | Phase 4 verification |
 
 #### 8. Experimental Setup
 
@@ -217,20 +226,20 @@ Historical dialogue test, T3 raw and T4d multi-turn formats, teacher-forced loss
 
 | Metric or Feature | Original | Revised | Change |
 |---|---|---|---|
-| Population | 31,912 M10.4 | 28,907 role-filtered | 3,005 removed during original construction |
+| Revision evidence | Two unexplained denominators | 31,912 minus 3,005 equals 28,907 | Populations identified |
 
 #### 11. Manuscript Changes
 
-§V Table III and §VI Table VI. Footnote the broader evaluation and add the filtered results separately. **Not incorporated.**
+§VI, Dialogue denominators, explains Tables III and VI. See [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) and [build checks](camera_ready_revision/phase_4/manuscript_checks.json).
 
 #### 12. Response to Reviewer
 
-**Draft.** The count difference reflects removal of identified customer-authored targets. We have reconciled the counts and will label each evaluation population explicitly.
+We now distinguish the pre-filter evaluation from the retained multi-turn population and give the two exclusion counts. No model was rescored.
 
 #### 13. Remaining Work
 
-- [ ] Add table footnotes and state the treatment of unmatched rows.
-- [ ] Correct table notes and verify the corresponding manuscript text.
+- [x] Reconciled both historical populations in §VI.
+- [x] Checked inclusion in the compiled working copy.
 
 #### 14. Verification Criteria
 
@@ -238,7 +247,7 @@ Both table denominators must reconcile to the role report and corresponding eval
 
 #### 15. Current Status
 
-🟡 Partially completed
+🟢 Completed
 
 <a id="r13"></a>
 
@@ -260,9 +269,11 @@ Within-family errors disappear. A higher grouped accuracy can coexist with poore
 
 Parsed the merge dictionary without executing the evaluation script and joined it to all original class names. Checked [aggregate results](research_publications/_runs/test_stats.json).
 
+Phase 4 cross-check — The appendix was generated from the archived scoring dictionary. Its 33 inputs produce 24 distinct outputs. No predictions changed.
+
 #### 5. Changes Implemented
 
-Published the complete mapping below. **Pending work** — disclose timing in paper.
+Added the post-hoc mapping and macro-F1. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
 
 #### 6. Technical Decisions and Justification
 
@@ -274,6 +285,7 @@ Report the operational taxonomy first and the exploratory grouping second. Five 
 |---|---|---|
 | [REVIEWER_RESPONSES.md](REVIEWER_RESPONSES.md) | Published the complete mapping below | Explain the merged taxonomy |
 | [test_stats.py](research_publications/_scripts/test_stats.py) | Reviewed, unchanged | Trace the original evidence |
+| [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) | Added the post-hoc mapping and macro-F1 | Phase 4 verification |
 
 #### 8. Experimental Setup
 
@@ -287,20 +299,20 @@ Accuracy changes from 73.7% to 85.0% while macro-F1 changes from 0.3686 to 0.364
 
 | Metric or Feature | Original | Revised | Change |
 |---|---|---|---|
-| Label space | 33 classes | 24 families | Post-hoc scoring only |
+| Revision evidence | Only grouped accuracy | Both metrics and all mappings | Primary taxonomy preserved |
 
 #### 11. Manuscript Changes
 
-§VI RQ1 and Table V. Mark the grouping exploratory and link the mapping with both macro-F1 values. **Not incorporated.**
+Abstract, §VI RQ1, conclusion and the full routing table identify the exploratory analysis. See [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) and [build checks](camera_ready_revision/phase_4/manuscript_checks.json).
 
 #### 12. Response to Reviewer
 
-**Draft.** We confirm that this secondary analysis was post-hoc. The original 33-class metric remains the primary result.
+We report the operational taxonomy first and show exactly how both target and prediction were grouped. The secondary accuracy does not imply a gain on the original queues.
 
 #### 13. Remaining Work
 
-- [ ] Insert the mapping reference and both measures in the manuscript.
-- [ ] Disclose timing in paper and verify the corresponding manuscript text.
+- [x] Added the post-hoc mapping and macro-F1.
+- [x] Checked inclusion in the compiled working copy.
 
 #### 14. Verification Criteria
 
@@ -308,7 +320,7 @@ Check all 33 inputs and 24 distinct outputs against the script and retain the or
 
 #### 15. Current Status
 
-🟡 Partially completed
+🟢 Completed
 
 <a id="r14"></a>
 
@@ -330,9 +342,11 @@ The paper writes left multiplication. With PyTorch row batches the stored weight
 
 Compared the implementation, fit report, [selection rules](sentriformer/wsp_runs/SELECTION_CRITERIA.md) and [finalization](sentriformer/wsp/e1_final.py).
 
+Phase 4 cross-check — The compiled source states the trace normalization, dimensions, training counts, source selection and validation sweep. The stale reference to Equation 4 now points to Equation 3.
+
 #### 5. Changes Implemented
 
-Derived the stored-weight update. **Pending work** — correct equation 3.
+Corrected Equation 3 and calibration description. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
 
 #### 6. Technical Decisions and Justification
 
@@ -358,6 +372,7 @@ The manuscript’s $AW$ reverses the stored-weight order.
 |---|---|---|
 | [REVIEWER_RESPONSES.md](REVIEWER_RESPONSES.md) | Derived the stored-weight update | Specify fitting and selection |
 | [fit_report.json](sentriformer/wsp_runs/e1/fit_report.json) | Reviewed, unchanged | Trace the original evidence |
+| [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) | Corrected Equation 3 and calibration description | Phase 4 verification |
 
 #### 8. Experimental Setup
 
@@ -371,20 +386,20 @@ The sweep used 0, 0.0001, 0.001, 0.01 and 0.1. Selected λ = 0.0 means ordinary 
 
 | Metric or Feature | Original | Revised | Change |
 |---|---|---|---|
-| Stored weight | Paper uses A W | Code uses W A | Notation correction only |
+| Revision evidence | Left multiplication | Right multiplication and transposed solve | No weight changes |
 
 #### 11. Manuscript Changes
 
-§IV-C, Equation (3) and following sentence. Specify transpose, scaling, calibration populations and selection. **Not incorporated.**
+§IV-C, Equation (3) and §VI encoder drift paragraph corrected. See [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) and [build checks](camera_ready_revision/phase_4/manuscript_checks.json).
 
 #### 12. Response to Reviewer
 
-**Draft.** We have reconstructed the fitting and selection procedure and identified the orientation mismatch in the manuscript. The recorded model already uses right multiplication.
+The revised equation now follows the stored dense-weight orientation. We specify the calibration sets and the zero-penalty solution selected on validation.
 
 #### 13. Remaining Work
 
-- [ ] Replace the equation and verify notation against the stored layer dimensions.
-- [ ] Correct Equation 3 and verify the corresponding manuscript text.
+- [x] Corrected Equation 3 and calibration description.
+- [x] Checked inclusion in the compiled working copy.
 
 #### 14. Verification Criteria
 
@@ -392,7 +407,7 @@ Equation, sample counts, selected source and orientation test must match E1.
 
 #### 15. Current Status
 
-🟡 Partially completed
+🟢 Completed
 
 <a id="r15"></a>
 
@@ -414,9 +429,11 @@ Weighted averages emphasize high-volume queues. A class can receive no correct p
 
 Read every `category_len512.per_class` entry and joined predicted counts by label. Compared the resulting list with the original label dictionary.
 
+Phase 4 cross-check — The appendix uses archived scores. The separate CSV joins these to reconstructed counts by original label without transferring scores to the new population.
+
 #### 5. Changes Implemented
 
-Tabulated all saved class metrics. **Pending work** — include appendix in paper.
+Included all 33 historical rows in the PDF. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
 
 #### 6. Technical Decisions and Justification
 
@@ -428,6 +445,7 @@ Reporting support and predicted volume distinguishes rarely observed queues from
 |---|---|---|
 | [REVIEWER_RESPONSES.md](REVIEWER_RESPONSES.md) | Tabulated all saved class metrics | Expose all 33 categories |
 | [metrics.json](sentriformer/wsp_runs/eval_full/T4d_test/metrics.json) | Reviewed, unchanged | Trace the original evidence |
+| [routing_distribution.csv](camera_ready_revision/phase_4/routing_distribution.csv) | Included all 33 historical rows in the PDF | Phase 4 verification |
 
 #### 8. Experimental Setup
 
@@ -441,20 +459,20 @@ Twelve classes scored zero F1. Investigate the unpredicted App/website and Cance
 
 | Metric or Feature | Original | Revised | Change |
 |---|---|---|---|
-| Coverage | Figure restricted to support ≥500 | 33 rows in tracker | Minority failures visible |
+| Revision evidence | Only high-support figure | 33 rows with precision, recall, F1 and support | Minority rows exposed |
 
 #### 11. Manuscript Changes
 
-§VI RQ1, Figure 4 and proposed appendix. Retain the figure with an explicit link to the full table. **Not incorporated.**
+§VI RQ1 and the complete historical routing table supplement the thresholded figure. See [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) and [build checks](camera_ready_revision/phase_4/manuscript_checks.json).
 
 #### 12. Response to Reviewer
 
-**Draft.** The complete breakdown now includes all labels and prediction counts. We will add the table to the camera-ready material.
+We have supplied every original category, including all twelve zero-F1 categories, and distinguished historical scores from reconstruction counts.
 
 #### 13. Remaining Work
 
-- [ ] Cross-check the appendix against saved metrics and discuss sparse queues.
-- [ ] Include appendix in paper and verify the corresponding manuscript text.
+- [x] Included all 33 historical rows in the PDF.
+- [x] Checked inclusion in the compiled working copy.
 
 #### 14. Verification Criteria
 
@@ -462,7 +480,7 @@ Support and predicted counts each sum to 123,229 and every original class appear
 
 #### 15. Current Status
 
-🟡 Partially completed
+🟢 Completed
 
 ### Routing evidence
 
@@ -518,15 +536,17 @@ The manuscript uses BibTeX and cites 40 unique keys across the paper.
 
 #### 3. Problem Identified
 
-The cited set exceeds the cap by 15 before adding any new comparison papers. Removing unused bibliography entries alone cannot fix this.
+The submitted cited set exceeded the cap by 15 before adding any new comparison papers. Removing unused bibliography entries alone cannot fix this.
 
 #### 4. Investigation Performed
 
 Counted distinct keys in LaTeX citation groups and entries in the bibliography. The audit proposed retaining 22 works and reserving three slots.
 
+Phase 4 cross-check — Related work was shortened and the dependent claims removed. The copy adds explicit Bitext, e-commerce and GoEmotions attribution. Crossref and primary source titles were checked.
+
 #### 5. Changes Implemented
 
-Counted citations and reviewed pruning plan. **Pending work** — prune and compile.
+Verified 24 rendered references. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
 
 #### 6. Technical Decisions and Justification
 
@@ -538,6 +558,7 @@ Preserve primary datasets, methods and evaluation sources. Remove duplicate back
 |---|---|---|
 | [REVIEWER_RESPONSES.md](REVIEWER_RESPONSES.md) | Counted citations and reviewed pruning plan | Limit the bibliography to 25 |
 | [references.bib](research_publications/SentriFormer_Paper/references.bib) | Reviewed, unchanged | Trace the original evidence |
+| [reference_checks.json](camera_ready_revision/phase_4/reference_checks.json) | Verified 24 rendered references | Phase 4 verification |
 
 #### 8. Experimental Setup
 
@@ -545,26 +566,26 @@ Source audit of the current manuscript and bibliography. Model, split, seed and 
 
 #### 9. Results and Outputs
 
-40 cited keys and 44 bibliography entries. No citations removed. Final compiled count pending.
+40 cited keys and 44 bibliography entries. The revised copy contains 24 cited works and 24 rendered entries.
 
 #### 10. Before vs After Comparison
 
 | Metric or Feature | Original | Revised | Change |
 |---|---|---|---|
-| Cited works | 40 | 40 | 0 removed |
+| Revision evidence | 40 cited keys | 24 rendered references | 16 fewer cited works |
 
 #### 11. Manuscript Changes
 
-Related Work, inline citations and References. Rebuild the PDF after edits. **Not incorporated.**
+Related Work, data attribution and References revised in the working copy. See [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) and [build checks](camera_ready_revision/phase_4/manuscript_checks.json).
 
 #### 12. Response to Reviewer
 
-**Draft.** We have identified the excess and a pruning strategy. The current manuscript still exceeds the requested limit.
+We reduced the bibliography to 24 rendered references and checked the compiled citations. The submitted original is preserved.
 
 #### 13. Remaining Work
 
-- [ ] Select retained citations, update prose and compile the bibliography.
-- [ ] Prune and compile and verify the corresponding manuscript text.
+- [x] Verified 24 rendered references.
+- [x] Checked inclusion in the compiled working copy.
 
 #### 14. Verification Criteria
 
@@ -572,7 +593,7 @@ Count at most 25 rendered references and check for unresolved citations or unsup
 
 #### 15. Current Status
 
-🔵 Investigation completed
+🟢 Completed
 
 ## Reviewer 2
 
@@ -670,6 +691,8 @@ Reviewed validation outputs, separated urgency annotations from reply assessment
 
 Prepared blinded forms and tested agreement code. **Pending work** — recruit and collect ratings.
 
+**Phase 4B update.** The [local interface](camera_ready_revision/phase_4b/label_studio/sentiment_interface.xml) collects customer sentiment only. It does not collect assessments of generated replies. The blinded reply templates remain separate. No expert reply ratings or multi-human reliability results exist. A dedicated study with qualified raters is still required.
+
 #### 6. Technical Decisions and Justification
 
 Blind system identity, randomize response order and separate the key from ratings. Measure helpfulness, context, correctness and expected satisfaction on independent 1–5 scales.
@@ -680,6 +703,7 @@ Blind system identity, randomize response order and separate the key from rating
 |---|---|---|
 | [compute_inter_rater_agreement.py](camera_ready_revision/phase_2b/scripts/compute_inter_rater_agreement.py) | Prepared blinded forms and tested agreement code | Obtain blinded expert ratings |
 | [t5a_retest.json](sentriformer/wsp_runs/t5/t5a_retest.json) | Reviewed, unchanged | Trace the original evidence |
+| [Label Studio workflow](camera_ready_revision/phase_4b/label_studio/README.md) | Single-rater workflow and verification | Document what this study can establish |
 
 #### 8. Experimental Setup
 
@@ -876,9 +900,11 @@ High overall accuracy obscures a rare rating with no true positives. Imbalance i
 
 Compared the two-star row, prediction count and support against the loss implementation and neighboring ratings.
 
+Phase 4 cross-check — The reconstructed five-to-two-star frequency ratio is 32.08. Nine of the 16 historical two-star examples were predicted five. Six errors were adjacent.
+
 #### 5. Changes Implemented
 
-Checked counts and current weighting. **Pending work** — test imbalance treatments.
+Measured rating skew and prepared five controls. See the [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) and [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf).
 
 #### 6. Technical Decisions and Justification
 
@@ -890,6 +916,7 @@ Compare existing weights, stronger reweighting and an ordinal loss. Monitor MAE 
 |---|---|---|
 | [REVIEWER_RESPONSES.md](REVIEWER_RESPONSES.md) | Checked counts and current weighting | Explain and mitigate two-star collapse |
 | [metrics.json](sentriformer/wsp_runs/eval_full/T4d_test/metrics.json) | Reviewed, unchanged | Trace the original evidence |
+| [csat_experiments.json](camera_ready_revision/phase_4/csat_experiments.json) | Measured rating skew and prepared five controls | Phase 4 verification |
 
 #### 8. Experimental Setup
 
@@ -903,15 +930,15 @@ Historical T4d CSAT test, 870 ratings. Evaluate per-star precision, recall and F
 
 | Metric or Feature | Original | Revised | Change |
 |---|---|---|---|
-| Two-star recall | 0/16 | No new estimate | Diagnosis only |
+| Revision evidence | Two-star recall 0/16 | 283 training cases and five proposed arms | No new model score |
 
 #### 11. Manuscript Changes
 
-§VI RQ1, Figure 5 and Table VI. Add per-rating support, errors and ablations. **Not incorporated.**
+§VI now states the false positive and missed cases. Mitigation results remain pending. See [main.tex](camera_ready_revision/phase_4/manuscript/main.tex) and [build checks](camera_ready_revision/phase_4/manuscript_checks.json).
 
 #### 12. Response to Reviewer
 
-**Draft.** We confirmed the two-star failure and documented the current weighting. We will test whether changing the loss improves minority recall without excessive ordinal error.
+**Draft.** We quantified the skew and documented the ordinal errors. Five controlled loss or sampling configurations are ready for a later experiment.
 
 #### 13. Remaining Work
 
@@ -924,7 +951,7 @@ Require matched confusion matrices, per-star scores and uncertainty before claim
 
 #### 15. Current Status
 
-🔵 Investigation completed
+🟡 Partially completed
 
 ## Research Revision Progress
 
@@ -932,7 +959,7 @@ Require matched confusion matrices, per-star scores and uncertainty before claim
 
 The 21 December audit covered the project, compliance matrix, missing artifacts, experiment plan, roadmap, manuscript corrections and compute requirements. The public findings appear above. The original working reports stay local because they contain machine paths, review material and outdated availability statements.
 
-The [historical model card](sentriformer/wsp_runs/FINAL_T4d/MODEL_CARD.md) describes T4d as the default at that time. Current inference selects T5a. A second issue concerns the [validation table](research_publications/SentriFormer_Paper/tables/tab_val.tex). Its 74.22% control matches [T5a control](sentriformer/wsp_runs/eval_full/T5a_ctrl_val/metrics.json), whereas [T4d control](sentriformer/wsp_runs/eval_full/T4d_ctrl_val/metrics.json) gives 73.94%. Identify the intended parent and correct the row before submission.
+The [historical model card](sentriformer/wsp_runs/FINAL_T4d/MODEL_CARD.md) describes T4d as the default at that time. Current inference selects T5a. A second issue concerns the [validation table](research_publications/SentriFormer_Paper/tables/tab_val.tex). Its 74.22% control matches [T5a control](sentriformer/wsp_runs/eval_full/T5a_ctrl_val/metrics.json), whereas [T4d control](sentriformer/wsp_runs/eval_full/T4d_ctrl_val/metrics.json) gives 73.94%. The working copy now identifies this row as the T5a control.
 
 ### Phase 2 — Environment and Model Verification
 
@@ -995,6 +1022,28 @@ The builder now checks the narrative header, uses repository-relative paths, sup
 
 The supervised folders are under `sentriformer/data/`. These overlapping subsets exclude later sentiment, urgency and role-filtered multi-turn builds. The inventory found four core inputs, twelve processed files and only T5a among nine expected checkpoints.
 
+### Phase 4 — Dataset quality and human validation
+
+The [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) contains the overlap, token, source, rating and minority-class analyses. Group overlap was zero, but 419 exact input texts occurred in both training and test. The [study and training gates](camera_ready_revision/phase_4/training_readiness.md) describe private annotation, independent adjudication and why training remains on hold.
+
+The [revised PDF](camera_ready_revision/phase_4/manuscript/main.pdf) contains the corrected equation, dialogue populations, routing table and 24 references. The eight-page copy has no undefined references or detected overflow. Font and underfull-box warnings remain. Venue page limits require confirmation. Customer messages and study files are excluded from Git.
+
+### Phase 4B — Local Label Studio integration
+
+On 23 December 2026 the [local workflow](camera_ready_revision/phase_4b/label_studio/README.md) replaced the three-workbook plan for current collection. One human will label 50 pilot and 500 main records. The historical spreadsheet protocol remains available for a future multi-rater study. No human results are reported here.
+
+The [converter](camera_ready_revision/phase_4b/label_studio/convert_tasks.py) checked the frozen cohort, main/pilot separation and exclusion manifest. [Project setup](camera_ready_revision/phase_4b/label_studio/create_projects.py) imported only redacted text and anonymous IDs. The 50 development rows remain excluded. Label Studio CE 1.23.2 accepted the [XML](camera_ready_revision/phase_4b/label_studio/sentiment_interface.xml). A second run added no tasks. The [synthetic project test](camera_ready_revision/phase_4b/label_studio/test_integration.py) verified submission, skipped items, export and rejection of invalid or contaminated inputs. The [exporter](camera_ready_revision/phase_4b/label_studio/export_annotations.py) withheld gold at zero web submissions.
+
+The [training-only benchmark](camera_ready_revision/phase_4b/label_studio/ai_preannotation.py) compared 100 eligible e-commerce training tickets. CardiffNLP and Qwen agreed on 65 and disagreed on 35. This is model agreement, with no reference labels. All 100 remain unaccepted. The training project holds paired AI predictions for review only. Development validation and human review are prerequisites for any release. The [model comparison](camera_ready_revision/phase_4b/label_studio/evaluate_models.py) remains locked pending completed human labels.
+
+### Phase 4C ? Three-model silver labels and blind validation
+
+On 24 December 2026 the [local ensemble](camera_ready_revision/phase_4b/label_studio/ensemble.py) reused Cardiff and Qwen scores and ran [BERTweet](https://huggingface.co/finiteautomata/bertweet-base-sentiment-analysis) on the same 100 screened customer-support training records. The three models agreed on 57, exactly two agreed on 42 and one record split three ways. Pairwise agreement was 65% for Cardiff?Qwen, 84% for Cardiff?BERTweet and 64% for Qwen?BERTweet. The two Twitter classifiers can share errors. Agreement does not measure correctness or generalization.
+
+Only unanimous votes with all scores at least 0.70, both normalized classifier entropies at most 0.75 and no mixed or sarcasm flags qualified. This produced 41 provisional AI silver labels (25 negative, 15 positive, one neutral), 54 ambiguous decisions and five abstentions. Selection sharply reduces neutral coverage. No silver label was accepted for training. Review 59 uncertain cases and audit 10 randomly sampled candidates separately. Scores and thresholds are exploratory. Qwen reports its own confidence.
+
+R1.1 remains partial. The 500-record blind study, delayed repeat, separate development validation and weighted human comparison remain necessary. The [150-record alternative](camera_ready_revision/phase_4b/label_studio/reduced_validation_protocol.md) is a proposal only. One person's repeat ratings measure consistency within that person. R2.2 still requires blinded expert ratings of generated replies. Training votes supply no evidence for that request.
+
 ## Reproducibility and Experimental Evidence
 
 Use PowerShell at the repository root. The [requirements](camera_ready_revision/phase_2/requirements_phase2.txt) describe setup. The [recorded versions](docs/reviewer_revision/verification.json) describe the tested environment. Setup and acquisition are instructions for a fresh checkout. Verification reused the existing environment.
@@ -1030,7 +1079,7 @@ Follow the [input and extraction guide](README.md#rebuild-the-training-corpus) b
 
 The [downloader](camera_ready_revision/phase_2b/scripts/download_original_datasets.py) lists sources and guards rolling snapshots. [Recovery](camera_ready_revision/phase_2b/scripts/recover_artifacts.py) inspects a backup before copying. [Versioned reconstruction](camera_ready_revision/phase_2b/scripts/rebuild_datasets.py) produces separate outputs. Agreement uses Cohen’s κ for sentiment and ordinal statistics for blinded replies.
 
-**Deferred commands.** [Dataset validation](camera_ready_revision/phase_2/scripts/validate_datasets.py) accepts `--tasks canonical,classification,csat --out private/validation.json`. [Scaling analysis](camera_ready_revision/phase_2/scripts/dataset_scaling_analysis.py) reads available distributions. Both belong to later analysis. The following validation-only example requires compatible historical classification, CSAT, sentiment, urgency and M10.4 dialogue splits. Only the CLI help was exercised. No sealed-test evaluation or research training ran.
+**Additional analysis commands.** [Dataset validation](camera_ready_revision/phase_2/scripts/validate_datasets.py) accepts `--tasks canonical,classification,csat --out private/validation.json`. [Scaling analysis](camera_ready_revision/phase_2/scripts/dataset_scaling_analysis.py) reads available distributions. Phase 4 ran the validator and used a separate streaming analysis for distributions. The following validation-only example requires compatible historical classification, CSAT, sentiment, urgency and M10.4 dialogue splits. Only the CLI help was exercised. No sealed-test evaluation or research training ran.
 
 ```powershell
 & $py -I sentriformer/wsp/eval_full.py --ckpt wsp_runs/FINAL_T5a/sentriformer_t5a.pt --name revision_check --split val
@@ -1050,7 +1099,7 @@ flowchart TD
     G --> H[Verify camera-ready responses]
 ```
 
-*Figure 6. Proposed work after Phase 3. No outcomes are implied.*
+*Figure 6. Experiment sequence after the quality audit. Human ratings and training are outstanding.*
 
 - [ ] **Dataset quality** — verify taxonomy coverage, cross-source duplicates, role validity and snapshot hashes.
 - [ ] **Teacher validation** — adjudicate a stratified complaint audit and report neutral omissions.
@@ -1061,8 +1110,8 @@ flowchart TD
 - [ ] **Multi-seed training** — recover initialization or register a new experiment and publish run-level results.
 - [ ] **Human evaluation** — blind replies and measure agreement before releasing aggregates.
 - [ ] **Statistical analysis** — distinguish paired sampling intervals from training variance.
-- [ ] **References** — reduce to at most 25 and verify the compiled bibliography.
-- [ ] **Camera-ready manuscript** — update equations, class appendix, populations, control row and checkpoint attribution.
+- [x] **References** — verified 24 entries in the compiled copy.
+- [ ] **Camera-ready manuscript** — confirm the venue page limit, review font substitutions and integrate pending human and model evidence.
 - [ ] **Final verification** — link each response to a manuscript location and reproducible evidence before closure.
 
 ### Revision history
@@ -1072,5 +1121,8 @@ flowchart TD
 | 2026-12-21 | All | Initial audit, manuscript inconsistencies and recovery requirements | [Audit summary](#research-revision-progress) | Investigation |
 | 2026-12-22 | R1.1–R1.5, R2.2, R2.4 | Verified model and fixtures, rebuilt and checked core files, documented label and evaluation boundaries | [Verification](docs/reviewer_revision/verification.json) | Engineering checks passed |
 | 2026-12-22 | All | Published response drafts, class table and closure criteria | [Dashboard](#reviewer-compliance-dashboard) | 11 open |
+| 2026-12-22 | R1.1–R1.6, R2.5 | Executed Phase 4 quality checks, prepared private study and compiled revised manuscript | [quality report](camera_ready_revision/phase_4/dataset_improvement_report.md) · [build checks](camera_ready_revision/phase_4/manuscript_checks.json) | 5 closed, 6 open |
+| 2026-12-23 | R1.1, R2.2 | Set up single-rater blind collection and isolated training suggestions. Expert reply evaluation still outstanding. | [Phase 4B](camera_ready_revision/phase_4b/label_studio/README.md) | 5 closed, 6 open |
+| 2026-12-24 | R1.1, R2.2 | Verified 100 three-model decisions. Independent sentiment and expert reply ratings remain open. | [Ensemble](camera_ready_revision/phase_4b/label_studio/ensemble.py) | 5 closed, 6 open |
 
 For each subsequent run, add the date, dataset revision, checkpoint hash, seed, evaluation population and aggregate artifact before changing a status.
