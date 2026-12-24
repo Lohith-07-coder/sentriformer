@@ -1,0 +1,21 @@
+\begin{table}[!t]
+\centering
+\caption{Interventions rejected under pre-specified criteria (validation only)}
+\label{tab:neg}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}p{3.3cm}p{4.6cm}@{}}
+\toprule
+Intervention & Outcome against matched controls \\
+\midrule
+Class-weighted CE + label smoothing 0.1 & routing collapsed 64\%$\rightarrow$36\%; stop gate failed \\
+Gradient-free class-prior bias edit & +1.6 pp accuracy, but 8 key classes lost $>$2 pp \\
+Scaling 4 ``generic'' decoder FFN neurons & no effect beyond 5 random-neuron controls \\
+Adding a ``generic'' direction to a LayerNorm bias & matched by random directions; action words 38.4$\rightarrow$30.4\% \\
+MMI re-ranking of 8 sampled replies & a random pick beat MMI; more broken links \\
+PMI$<$0 reply filter (64k more rows removed) & relevance gain CI includes 0; action words $-$4.4 pp \\
+Re-fitting the urgency projection & MAE 0.752 vs.\ 0.671 for a mean predictor \\
+\bottomrule
+\end{tabular}}
+\end{table}

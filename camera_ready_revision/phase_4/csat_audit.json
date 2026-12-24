@@ -1,0 +1,29 @@
+{
+  "raw": {
+    "rows": 85907,
+    "missing_remark": 57151,
+    "nonempty_normalized_keys": 17314,
+    "keys_with_different_scores": 354,
+    "keys_with_repeated_remarks": 927
+  },
+  "retained": {
+    "train": {
+      "rows": 15217,
+      "out_of_range": 0,
+      "rating_phrase_candidates": 24,
+      "ambiguous_raw_key": 258
+    },
+    "val": {
+      "rows": 849,
+      "out_of_range": 0,
+      "rating_phrase_candidates": 1,
+      "ambiguous_raw_key": 18
+    },
+    "test": {
+      "rows": 870,
+      "out_of_range": 0,
+      "rating_phrase_candidates": 0,
+      "ambiguous_raw_key": 18
+    }
+  }
+}

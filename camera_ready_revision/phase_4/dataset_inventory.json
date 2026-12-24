@@ -1,0 +1,471 @@
+{
+  "sentriformer/data/test.parquet": {
+    "bytes": 90970398,
+    "sha256": "4b32ce150c35a75f5e3c743fe24847915a7a9b0ff24f45b651aa79a12b894dec",
+    "schema": {
+      "id": "string",
+      "source": "string",
+      "example_type": "string",
+      "group_id": "string",
+      "parent_id": "string",
+      "text": "string",
+      "response": "string",
+      "split": "string",
+      "metadata": "string"
+    },
+    "rows": 176896,
+    "missing": {
+      "id": 0,
+      "source": 0,
+      "example_type": 0,
+      "group_id": 0,
+      "parent_id": 163724,
+      "text": 0,
+      "response": 127030,
+      "split": 0,
+      "metadata": 0
+    }
+  },
+  "sentriformer/data/train.parquet": {
+    "bytes": 1522671094,
+    "sha256": "8784a2e7491abff3cae8e2d5bda058d9daef27bbcb9d09f989a43f9247f73793",
+    "schema": {
+      "id": "string",
+      "source": "string",
+      "example_type": "string",
+      "group_id": "string",
+      "parent_id": "string",
+      "text": "string",
+      "response": "string",
+      "split": "string",
+      "metadata": "string"
+    },
+    "rows": 3179966,
+    "missing": {
+      "id": 0,
+      "source": 0,
+      "example_type": 0,
+      "group_id": 0,
+      "parent_id": 2943570,
+      "text": 0,
+      "response": 2286171,
+      "split": 0,
+      "metadata": 0
+    }
+  },
+  "sentriformer/data/val.parquet": {
+    "bytes": 90868777,
+    "sha256": "914f22d95d75e55594b628de37ed7ab8c748461d99c17666750121830e6a183c",
+    "schema": {
+      "id": "string",
+      "source": "string",
+      "example_type": "string",
+      "group_id": "string",
+      "parent_id": "string",
+      "text": "string",
+      "response": "string",
+      "split": "string",
+      "metadata": "string"
+    },
+    "rows": 176323,
+    "missing": {
+      "id": 0,
+      "source": 0,
+      "example_type": 0,
+      "group_id": 0,
+      "parent_id": 163063,
+      "text": 0,
+      "response": 126773,
+      "split": 0,
+      "metadata": 0
+    }
+  },
+  "sentriformer/data/supervised/classification_test.parquet": {
+    "bytes": 73385463,
+    "sha256": "79424d63c07815a5ebfddbaa504df5e0fee5a086bfe1790c0d1ed1215d285914",
+    "schema": {
+      "id": "string",
+      "text": "string",
+      "product": "string",
+      "issue": "string",
+      "split": "string"
+    },
+    "rows": 122958,
+    "missing": {
+      "id": 0,
+      "text": 0,
+      "product": 0,
+      "issue": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/data/supervised/classification_train.parquet": {
+    "bytes": 1220280690,
+    "sha256": "907202f671bb36232d2ef128efbd301d499b44562d89bd310d00dc1bb7d64253",
+    "schema": {
+      "id": "string",
+      "text": "string",
+      "product": "string",
+      "issue": "string",
+      "split": "string"
+    },
+    "rows": 2214255,
+    "missing": {
+      "id": 0,
+      "text": 0,
+      "product": 0,
+      "issue": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/data/supervised/classification_val.parquet": {
+    "bytes": 73439921,
+    "sha256": "c12179eaad2d50c16876cece6bbe83f3f51f9c195b3ff9beec97edf807815a6c",
+    "schema": {
+      "id": "string",
+      "text": "string",
+      "product": "string",
+      "issue": "string",
+      "split": "string"
+    },
+    "rows": 122701,
+    "missing": {
+      "id": 0,
+      "text": 0,
+      "product": 0,
+      "issue": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/data/supervised/csat_test.parquet": {
+    "bytes": 77574,
+    "sha256": "f6701228ab9f9e7b19e20938e7683acc0f916617b99e82474a2a7b933fdc94b7",
+    "schema": {
+      "id": "string",
+      "text": "string",
+      "category": "string",
+      "sub_category": "string",
+      "channel": "string",
+      "csat_score": "int64",
+      "split": "string"
+    },
+    "rows": 870,
+    "missing": {
+      "id": 0,
+      "text": 0,
+      "category": 0,
+      "sub_category": 0,
+      "channel": 0,
+      "csat_score": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/data/supervised/csat_train.parquet": {
+    "bytes": 1273823,
+    "sha256": "3e0ac5a0b46cc1a2bfe71fe8c94c9f92e3996b741ce8a130aaafbfa3c67ee79d",
+    "schema": {
+      "id": "string",
+      "text": "string",
+      "category": "string",
+      "sub_category": "string",
+      "channel": "string",
+      "csat_score": "int64",
+      "split": "string"
+    },
+    "rows": 15217,
+    "missing": {
+      "id": 0,
+      "text": 0,
+      "category": 0,
+      "sub_category": 0,
+      "channel": 0,
+      "csat_score": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/data/supervised/csat_val.parquet": {
+    "bytes": 78702,
+    "sha256": "90537f6bad16d6478450ac358a321fa72d929e3d0164cb67cc47e9356e608c00",
+    "schema": {
+      "id": "string",
+      "text": "string",
+      "category": "string",
+      "sub_category": "string",
+      "channel": "string",
+      "csat_score": "int64",
+      "split": "string"
+    },
+    "rows": 849,
+    "missing": {
+      "id": 0,
+      "text": 0,
+      "category": 0,
+      "sub_category": 0,
+      "channel": 0,
+      "csat_score": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/data/supervised/dialogue_test.parquet": {
+    "bytes": 8541777,
+    "sha256": "b1457ed7fe31429ea5daf8df2165a7b47cfb5734f2afaac91a87db121a76454f",
+    "schema": {
+      "id": "string",
+      "source": "string",
+      "context": "string",
+      "response": "string",
+      "group_id": "string",
+      "split": "string"
+    },
+    "rows": 49866,
+    "missing": {
+      "id": 0,
+      "source": 0,
+      "context": 0,
+      "response": 0,
+      "group_id": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/data/supervised/dialogue_train.parquet": {
+    "bytes": 142719703,
+    "sha256": "bec7a403b295feee21e9e564e15917e0f9e3e9312508155af983e9b86a6d52fc",
+    "schema": {
+      "id": "string",
+      "source": "string",
+      "context": "string",
+      "response": "string",
+      "group_id": "string",
+      "split": "string"
+    },
+    "rows": 893795,
+    "missing": {
+      "id": 0,
+      "source": 0,
+      "context": 0,
+      "response": 0,
+      "group_id": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/data/supervised/dialogue_val.parquet": {
+    "bytes": 8450131,
+    "sha256": "4aa4d7be91c2106dd130a1210644408a73293339382707adf9ca871f0b78cee3",
+    "schema": {
+      "id": "string",
+      "source": "string",
+      "context": "string",
+      "response": "string",
+      "group_id": "string",
+      "split": "string"
+    },
+    "rows": 49550,
+    "missing": {
+      "id": 0,
+      "source": 0,
+      "context": 0,
+      "response": 0,
+      "group_id": 0,
+      "split": 0
+    }
+  },
+  "sentriformer/wsp_runs/FINAL_T5a/sentriformer_t5a.pt": {
+    "bytes": 46671478,
+    "sha256": "4205c569b1d175ed3378a4867c5406954ffe5f408edf696b7d0aad9016ea38f5"
+  },
+  "sentriformer/tokenizer/sentritokenizer_v1/tokenizer.json": {
+    "bytes": 1206068,
+    "sha256": "4042aadd75bd5c74e57c5c58759516ae362e750f9a0c4420fc529c4894f267ca"
+  },
+  "sentriformer/data/supervised/classification_labels.json": {
+    "bytes": 2377,
+    "sha256": "1720a5aaab14234b781a66f20e043d723c638cf24153376e9affb6cb2c555e00"
+  },
+  "rawdata/bitext.csv": {
+    "bytes": 19202474,
+    "sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+    "schema": [
+      "flags",
+      "instruction",
+      "category",
+      "intent",
+      "response"
+    ],
+    "rows": 26872,
+    "missing": {
+      "flags": 0,
+      "instruction": 0,
+      "category": 0,
+      "intent": 0,
+      "response": 0
+    }
+  },
+  "rawdata/complaints-no-narratives.csv": {
+    "bytes": 6082445586,
+    "sha256": "588bb455d50e2a4e10d8767d8e8833bad1a812c00fb2f2d3a9eacc976ae1b0ad",
+    "schema": [
+      "Date received",
+      "Product",
+      "Sub-product",
+      "Issue",
+      "Sub-issue",
+      "Company public response",
+      "Company",
+      "State",
+      "ZIP code",
+      "Tags",
+      "Submitted via",
+      "Date sent to company",
+      "Company response to consumer",
+      "Timely response?",
+      "Complaint ID"
+    ],
+    "rows": 20022624,
+    "missing": {
+      "Date received": 0,
+      "Product": 0,
+      "Sub-product": 235275,
+      "Issue": 6,
+      "Sub-issue": 960861,
+      "Company public response": 8886598,
+      "Company": 0,
+      "State": 64635,
+      "ZIP code": 4673,
+      "Tags": 19167619,
+      "Submitted via": 0,
+      "Date sent to company": 0,
+      "Company response to consumer": 21,
+      "Timely response?": 0,
+      "Complaint ID": 0
+    }
+  },
+  "rawdata/complaints.csv": {
+    "bytes": 9092686088,
+    "sha256": "5e40500ac51c337b7b73cb777614f8eb75d28295f8e11859457f69892e2f5d1b",
+    "schema": [
+      "Date received",
+      "Product",
+      "Sub-product",
+      "Issue",
+      "Sub-issue",
+      "Consumer complaint narrative",
+      "Company public response",
+      "Company",
+      "State",
+      "ZIP code",
+      "Tags",
+      "Submitted via",
+      "Date sent to company",
+      "Company response to consumer",
+      "Timely response?",
+      "Complaint ID"
+    ],
+    "rows": 17021062,
+    "missing": {
+      "Date received": 0,
+      "Product": 0,
+      "Sub-product": 235275,
+      "Issue": 6,
+      "Sub-issue": 926333,
+      "Consumer complaint narrative": 13185710,
+      "Company public response": 7725965,
+      "Company": 0,
+      "State": 62160,
+      "ZIP code": 1854,
+      "Tags": 16231721,
+      "Submitted via": 0,
+      "Date sent to company": 0,
+      "Company response to consumer": 21,
+      "Timely response?": 0,
+      "Complaint ID": 0
+    }
+  },
+  "rawdata/twcs.csv": {
+    "bytes": 516508641,
+    "sha256": "cd297fcfa1bf6f99938be242e8e578980bc6d1b96adc8691abec9a39175b03c0",
+    "schema": [
+      "tweet_id",
+      "author_id",
+      "inbound",
+      "created_at",
+      "text",
+      "response_tweet_id",
+      "in_response_to_tweet_id"
+    ],
+    "rows": 2811774,
+    "missing": {
+      "tweet_id": 0,
+      "author_id": 0,
+      "inbound": 0,
+      "created_at": 0,
+      "text": 0,
+      "response_tweet_id": 1040629,
+      "in_response_to_tweet_id": 794335
+    }
+  },
+  "rawdata/archive (1)/Customer_support_data.csv": {
+    "bytes": 20168516,
+    "sha256": "7810d8020bf70f66a81d92a5d91018bf4469957c9b5b0df2e5c1fc9c5d3d82e9",
+    "schema": [
+      "Unique id",
+      "channel_name",
+      "category",
+      "Sub-category",
+      "Customer Remarks",
+      "Order_id",
+      "order_date_time",
+      "Issue_reported at",
+      "issue_responded",
+      "Survey_response_Date",
+      "Customer_City",
+      "Product_category",
+      "Item_price",
+      "connected_handling_time",
+      "Agent_name",
+      "Supervisor",
+      "Manager",
+      "Tenure Bucket",
+      "Agent Shift",
+      "CSAT Score"
+    ],
+    "rows": 85907,
+    "missing": {
+      "Unique id": 0,
+      "channel_name": 0,
+      "category": 0,
+      "Sub-category": 0,
+      "Customer Remarks": 57151,
+      "Order_id": 18232,
+      "order_date_time": 68693,
+      "Issue_reported at": 0,
+      "issue_responded": 0,
+      "Survey_response_Date": 0,
+      "Customer_City": 68828,
+      "Product_category": 68711,
+      "Item_price": 68701,
+      "connected_handling_time": 85665,
+      "Agent_name": 0,
+      "Supervisor": 0,
+      "Manager": 0,
+      "Tenure Bucket": 0,
+      "Agent Shift": 0,
+      "CSAT Score": 0
+    }
+  },
+  "rawdata/cfpb-snapshot.zip": {
+    "bytes": 1412520286,
+    "sha256": "d92239489715c816fa4fc77a27324878cfc88de5b417065ea185e80ac92a6658"
+  },
+  "rawdata/complaints.zip": {
+    "bytes": 381374279,
+    "sha256": "9b3d10ccffc9b4648d398f5ee33a82f4d52183438036350a6b9bf27a9a797ba7"
+  },
+  "rawdata/csat.zip": {
+    "bytes": 6567106,
+    "sha256": "e67e9223928926b056a960f1dfb5318fc8f0f37092ee51370a0f279323c02fdf"
+  },
+  "rawdata/twcs.zip": {
+    "bytes": 176772673,
+    "sha256": "7ffe106c4158c22f79b2a220297e4090dd68fa034c6e58710578ad8cfeea558a"
+  }
+}

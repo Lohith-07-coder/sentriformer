@@ -1,0 +1,592 @@
+{
+  "canonical": {
+    "rid": {
+      "excess_train": 0,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "exactkey": {
+      "excess_train": 8506,
+      "excess_val": 184,
+      "excess_test": 156,
+      "train_val": 424,
+      "train_test": 419,
+      "val_test": 119
+    },
+    "normkey": {
+      "excess_train": 36119,
+      "excess_val": 678,
+      "excess_test": 671,
+      "train_val": 2261,
+      "train_test": 2272,
+      "val_test": 379
+    },
+    "pairkey": {
+      "excess_train": 8506,
+      "excess_val": 184,
+      "excess_test": 156,
+      "train_val": 424,
+      "train_test": 419,
+      "val_test": 119
+    },
+    "gid": {
+      "excess_train": 236698,
+      "excess_val": 13272,
+      "excess_test": 13188,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "multi_target_normalized_keys": 8,
+    "counts": {
+      "bitext": {
+        "test": 1262,
+        "train": 21823,
+        "val": 1187
+      },
+      "cfpb": {
+        "test": 122088,
+        "train": 2199038,
+        "val": 121852
+      },
+      "customer_support": {
+        "test": 870,
+        "train": 15217,
+        "val": 849
+      },
+      "twcs": {
+        "test": 52676,
+        "train": 943888,
+        "val": 52435
+      }
+    }
+  },
+  "classification": {
+    "rid": {
+      "excess_train": 0,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "exactkey": {
+      "excess_train": 0,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "normkey": {
+      "excess_train": 17318,
+      "excess_val": 135,
+      "excess_test": 152,
+      "train_val": 1559,
+      "train_test": 1574,
+      "val_test": 177
+    },
+    "pairkey": {
+      "excess_train": 0,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "multi_target_normalized_keys": 1383,
+    "counts": {
+      "App/website": {
+        "test": 1,
+        "train": 10,
+        "val": 2
+      },
+      "Bank account or service": {
+        "test": 768,
+        "train": 13266,
+        "val": 813
+      },
+      "Cancellation": {
+        "test": 24,
+        "train": 409,
+        "val": 23
+      },
+      "Checking or savings account": {
+        "test": 9141,
+        "train": 163423,
+        "val": 9215
+      },
+      "Consumer Loan": {
+        "test": 477,
+        "train": 8453,
+        "val": 484
+      },
+      "Credit card": {
+        "test": 5719,
+        "train": 105041,
+        "val": 5830
+      },
+      "Credit card or prepaid card": {
+        "test": 5151,
+        "train": 93510,
+        "val": 5059
+      },
+      "Credit reporting": {
+        "test": 1530,
+        "train": 26673,
+        "val": 1539
+      },
+      "Credit reporting or other personal consumer reports": {
+        "test": 33542,
+        "train": 608945,
+        "val": 33667
+      },
+      "Credit reporting, credit repair services, or other personal consumer reports": {
+        "test": 26627,
+        "train": 477856,
+        "val": 26542
+      },
+      "Debt collection": {
+        "test": 18414,
+        "train": 332667,
+        "val": 18460
+      },
+      "Debt or credit management": {
+        "test": 258,
+        "train": 4794,
+        "val": 262
+      },
+      "Feedback": {
+        "test": 24,
+        "train": 414,
+        "val": 25
+      },
+      "Money transfer, virtual currency, or money service": {
+        "test": 4819,
+        "train": 84921,
+        "val": 4693
+      },
+      "Money transfers": {
+        "test": 71,
+        "train": 1360,
+        "val": 65
+      },
+      "Mortgage": {
+        "test": 7294,
+        "train": 131410,
+        "val": 7196
+      },
+      "Offers & Cashback": {
+        "test": 6,
+        "train": 82,
+        "val": 5
+      },
+      "Onboarding related": {
+        "test": 1,
+        "train": 15,
+        "val": 2
+      },
+      "Order Related": {
+        "test": 244,
+        "train": 4194,
+        "val": 236
+      },
+      "Other financial service": {
+        "test": 16,
+        "train": 261,
+        "val": 14
+      },
+      "Others": {
+        "test": 2,
+        "train": 25
+      },
+      "Payday loan": {
+        "test": 100,
+        "train": 1561,
+        "val": 78
+      },
+      "Payday loan, title loan, or personal loan": {
+        "test": 838,
+        "train": 15464,
+        "val": 801
+      },
+      "Payday loan, title loan, personal loan, or advance loan": {
+        "test": 893,
+        "train": 16258,
+        "val": 876
+      },
+      "Payments related": {
+        "test": 22,
+        "train": 382,
+        "val": 20
+      },
+      "Prepaid card": {
+        "test": 586,
+        "train": 10354,
+        "val": 560
+      },
+      "Product Queries": {
+        "test": 40,
+        "train": 749,
+        "val": 42
+      },
+      "Refund Related": {
+        "test": 39,
+        "train": 752,
+        "val": 36
+      },
+      "Returns": {
+        "test": 431,
+        "train": 7687,
+        "val": 439
+      },
+      "Shopzilla Related": {
+        "test": 36,
+        "train": 498,
+        "val": 19
+      },
+      "Student loan": {
+        "test": 3231,
+        "train": 55724,
+        "val": 3165
+      },
+      "Vehicle loan or lease": {
+        "test": 2611,
+        "train": 47086,
+        "val": 2532
+      },
+      "Virtual currency": {
+        "test": 2,
+        "train": 11,
+        "val": 1
+      }
+    },
+    "unexpected_labels": []
+  },
+  "csat": {
+    "rid": {
+      "excess_train": 0,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "exactkey": {
+      "excess_train": 0,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "normkey": {
+      "excess_train": 438,
+      "excess_val": 6,
+      "excess_test": 3,
+      "train_val": 41,
+      "train_test": 41,
+      "val_test": 6
+    },
+    "pairkey": {
+      "excess_train": 0,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "multi_target_normalized_keys": 72,
+    "counts": {
+      "1": {
+        "test": 217,
+        "train": 4032,
+        "val": 222
+      },
+      "2": {
+        "test": 16,
+        "train": 283,
+        "val": 19
+      },
+      "3": {
+        "test": 17,
+        "train": 484,
+        "val": 32
+      },
+      "4": {
+        "test": 88,
+        "train": 1339,
+        "val": 73
+      },
+      "5": {
+        "test": 532,
+        "train": 9079,
+        "val": 503
+      }
+    },
+    "unexpected_labels": []
+  },
+  "dialogue": {
+    "rid": {
+      "excess_train": 1,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "exactkey": {
+      "excess_train": 8060,
+      "excess_val": 170,
+      "excess_test": 146,
+      "train_val": 396,
+      "train_test": 406,
+      "val_test": 115
+    },
+    "normkey": {
+      "excess_train": 18085,
+      "excess_val": 526,
+      "excess_test": 508,
+      "train_val": 667,
+      "train_test": 664,
+      "val_test": 194
+    },
+    "pairkey": {
+      "excess_train": 0,
+      "excess_val": 0,
+      "excess_test": 0,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "gid": {
+      "excess_train": 220266,
+      "excess_val": 12342,
+      "excess_test": 12269,
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "multi_target_normalized_keys": 4263
+  },
+  "near_pairs_lower_bound": {
+    "test_train": 24097,
+    "train_val": 24043,
+    "test_test": 674,
+    "test_val": 1336,
+    "train_train": 217874,
+    "val_val": 646
+  },
+  "id_verification": {
+    "rows": 3533185,
+    "distinct_ids": 3533185,
+    "distinct_64_bit_hashes": 3533184,
+    "method": "Full string count distinct on all canonical IDs resolved a hash collision. Label and text hash counts are screening estimates."
+  },
+  "phase2_checks": {
+    "canonical": {
+      "overlap": {
+        "text_overlap_train_val": 473,
+        "group_overlap_train_val": 0,
+        "text_overlap_train_test": 456,
+        "group_overlap_train_test": 0,
+        "text_overlap_val_test": 130,
+        "group_overlap_val_test": 0
+      },
+      "splits": {
+        "train": {
+          "num_rows": 3179966,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 3179966,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 3170227,
+            "duplicate_text_rows": 9739,
+            "unique_ids": 3179966,
+            "duplicate_id_rows": 0,
+            "unique_groups": 2943268
+          }
+        },
+        "val": {
+          "num_rows": 176323,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 176323,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 176110,
+            "duplicate_text_rows": 213,
+            "unique_ids": 176323,
+            "duplicate_id_rows": 0,
+            "unique_groups": 163051
+          }
+        },
+        "test": {
+          "num_rows": 176896,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 176896,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 176710,
+            "duplicate_text_rows": 186,
+            "unique_ids": 176896,
+            "duplicate_id_rows": 0,
+            "unique_groups": 163708
+          }
+        }
+      }
+    },
+    "classification": {
+      "overlap": {
+        "text_overlap_train_val": 0,
+        "text_overlap_train_test": 0,
+        "text_overlap_val_test": 0
+      },
+      "splits": {
+        "train": {
+          "num_rows": 2214255,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 2214255,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 2214255,
+            "duplicate_text_rows": 0,
+            "unique_ids": 2214255,
+            "duplicate_id_rows": 0,
+            "unique_groups": null
+          },
+          "unknown_labels": []
+        },
+        "val": {
+          "num_rows": 122701,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 122701,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 122701,
+            "duplicate_text_rows": 0,
+            "unique_ids": 122701,
+            "duplicate_id_rows": 0,
+            "unique_groups": null
+          },
+          "unknown_labels": []
+        },
+        "test": {
+          "num_rows": 122958,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 122958,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 122958,
+            "duplicate_text_rows": 0,
+            "unique_ids": 122958,
+            "duplicate_id_rows": 0,
+            "unique_groups": null
+          },
+          "unknown_labels": []
+        }
+      }
+    },
+    "csat": {
+      "overlap": {
+        "text_overlap_train_val": 0,
+        "text_overlap_train_test": 0,
+        "text_overlap_val_test": 0
+      },
+      "splits": {
+        "train": {
+          "num_rows": 15217,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 15217,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 15217,
+            "duplicate_text_rows": 0,
+            "unique_ids": 15217,
+            "duplicate_id_rows": 0,
+            "unique_groups": null
+          }
+        },
+        "val": {
+          "num_rows": 849,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 849,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 849,
+            "duplicate_text_rows": 0,
+            "unique_ids": 849,
+            "duplicate_id_rows": 0,
+            "unique_groups": null
+          }
+        },
+        "test": {
+          "num_rows": 870,
+          "missing_required_columns": [],
+          "schema_ok": true,
+          "duplicates": {
+            "rows": 870,
+            "null_or_empty_text": 0,
+            "unique_text_hashes": 870,
+            "duplicate_text_rows": 0,
+            "unique_ids": 870,
+            "duplicate_id_rows": 0,
+            "unique_groups": null
+          }
+        }
+      }
+    },
+    "sentiment": {
+      "overlap": {},
+      "splits": {
+        "train": {
+          "status": "MISSING"
+        },
+        "val": {
+          "status": "MISSING"
+        },
+        "test": {
+          "status": "MISSING"
+        }
+      }
+    },
+    "urgency": {
+      "overlap": {},
+      "splits": {
+        "train": {
+          "status": "MISSING"
+        },
+        "val": {
+          "status": "MISSING"
+        },
+        "test": {
+          "status": "MISSING"
+        }
+      }
+    },
+    "dialogue_t4": {
+      "overlap": {},
+      "splits": {
+        "train": {
+          "status": "MISSING"
+        },
+        "val": {
+          "status": "MISSING"
+        },
+        "test": {
+          "status": "MISSING"
+        }
+      }
+    }
+  }
+}

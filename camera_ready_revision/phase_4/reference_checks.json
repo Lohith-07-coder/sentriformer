@@ -1,0 +1,98 @@
+{
+  "akama2020filtering": {
+    "source_title": "Filtering Noisy Dialogue Corpora by Connectivity and Content Relatedness",
+    "source": "https://api.crossref.org/works/10.18653/v1/2020.emnlp-main.68"
+  },
+  "bitext": {
+    "source_title": "bitext/Bitext-customer-support-llm-chatbot-training-dataset \u00b7 Datasets at Hugging Face",
+    "source": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset"
+  },
+  "caruana1997multitask": {
+    "source_title": "Multitask Learning",
+    "source": "https://link.springer.com/article/10.1023/A:1007379606734"
+  },
+  "cfpbcomplaints": {
+    "source_title": "Consumer Complaint Database | Consumer Financial Protection Bureau",
+    "source": "https://www.consumerfinance.gov/data-research/consumer-complaints/"
+  },
+  "csatdata": {
+    "source_title": "Customer_support_data | Kaggle",
+    "source": "https://www.kaggle.com/datasets/akashbommidi/customer-support-data"
+  },
+  "devlin2019bert": {
+    "source_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "source": "https://api.crossref.org/works/10.18653/v1/N19-1423"
+  },
+  "goemotions": {
+    "source_title": "GoEmotions: A Dataset of Fine-Grained Emotions",
+    "source": "https://api.crossref.org/works/10.18653/v1/2020.acl-main.372"
+  },
+  "hardalov2018towards": {
+    "source_title": "Towards Automated Customer Support",
+    "source": "https://api.crossref.org/works/10.1007/978-3-319-99344-7_5"
+  },
+  "jin2020complaint": {
+    "source_title": "Complaint Identification in Social Media with Transformer Networks",
+    "source": "https://api.crossref.org/works/10.18653/v1/2020.coling-main.157"
+  },
+  "kendall2018multitask": {
+    "source_title": "Multi-task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics",
+    "source": "https://api.crossref.org/works/10.1109/CVPR.2018.00781"
+  },
+  "koehn2004statistical": {
+    "source_title": "Statistical Significance Tests for Machine Translation Evaluation - ACL Anthology",
+    "source": "https://aclanthology.org/W04-3250/"
+  },
+  "li2016diversity": {
+    "source_title": "A Diversity-Promoting Objective Function for Neural Conversation Models",
+    "source": "https://api.crossref.org/works/10.18653/v1/N16-1014"
+  },
+  "lin2017focal": {
+    "source_title": "Focal Loss for Dense Object Detection",
+    "source": "https://api.crossref.org/works/10.1109/ICCV.2017.324"
+  },
+  "muller2019labelsmoothing": {
+    "source_title": "When does label smoothing help?",
+    "source": "https://proceedings.neurips.cc/paper/2019/hash/f1748d6b0fd9d439f71450117eba2725-Abstract.html"
+  },
+  "oraby2017how": {
+    "source_title": "\"How May I Help You?\"",
+    "source": "https://api.crossref.org/works/10.1145/3025171.3025191"
+  },
+  "oyewola2023consumer": {
+    "source_title": "Consumer complaints of consumer financial protection bureau via two-stage residual one-dimensional convolutional neural network (TSR1DCNN)",
+    "source": "https://api.crossref.org/works/10.1016/j.dim.2023.100046"
+  },
+  "preotiucpietro2019automatically": {
+    "source_title": "Automatically Identifying Complaints in Social Media",
+    "source": "https://api.crossref.org/works/10.18653/v1/P19-1495"
+  },
+  "raffel2020exploring": {
+    "source_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+    "source": "https://jmlr.org/papers/v21/20-074.html"
+  },
+  "sanh2019distilbert": {
+    "source_title": "[1910.01108] DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+    "source": "https://arxiv.org/abs/1910.01108"
+  },
+  "twcs2017dataset": {
+    "source_title": "Customer Support on Twitter | Kaggle",
+    "source": "https://www.kaggle.com/datasets/thoughtvector/customer-support-on-twitter"
+  },
+  "vaswani2017attention": {
+    "source_title": "Attention is All you Need",
+    "source": "https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html"
+  },
+  "xiong2020layer": {
+    "source_title": "On Layer Normalization in the Transformer Architecture",
+    "source": "https://proceedings.mlr.press/v119/xiong20b.html"
+  },
+  "xu2017new": {
+    "source_title": "A New Chatbot for Customer Service on Social Media",
+    "source": "https://api.crossref.org/works/10.1145/3025453.3025496"
+  },
+  "zhang2020dialogpt": {
+    "source_title": "DIALOGPT : Large-Scale Generative Pre-training for Conversational Response Generation",
+    "source": "https://api.crossref.org/works/10.18653/v1/2020.acl-demos.30"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pages": 8,
+  "references": 24,
+  "unresolved_markers": 0,
+  "overflow_boxes": 0,
+  "underfull_boxes": 5,
+  "font_substitution_warnings": 5,
+  "undefined_references": 0,
+  "outside_page_blocks": 0,
+  "appendix_pages": [
+    4,
+    7
+  ]
+}

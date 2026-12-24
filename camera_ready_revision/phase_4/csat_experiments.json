@@ -1,0 +1,39 @@
+﻿{
+  "status": "proposed only, no training executed",
+  "source": "sentriformer/wsp/train_v2.py",
+  "counts": [
+    4032,
+    283,
+    484,
+    1339,
+    9079
+  ],
+  "encoding": "star minus 1",
+  "controls": {
+    "seeds": [
+      0,
+      42,
+      123
+    ],
+    "batch_size": 16,
+    "csat_every": 3,
+    "task_weight": 0.3,
+    "backbone_lr": 0.00003,
+    "heads_lr": 0.0003,
+    "training": "same approved initialization, same training examples and number of updates, fixed split per method",
+    "selection": "validation macro F1, monitor MAE, two-star precision and recall, adjacent errors and quadratic weighted kappa. No sealed test tuning."
+  },
+  "arms": {
+    "A": "Historical weighted cross-entropy. Normalize n^(-0.5) to mean 1.",
+    "B": "Cross-entropy with inverse count weights normalized to mean 1.",
+    "C": "Unweighted focal loss, gamma 2.",
+    "D": "Uniform class sampling with replacement, unweighted cross-entropy, unchanged epoch size.",
+    "E": "Four cumulative thresholds for P(Y>k) at k=1..4, shared slope, ordered biases, binary cross-entropy. Decode by counting probabilities above 0.5."
+  },
+  "gates": [
+    "quarantine conflicting examples without overwriting originals",
+    "run guard_training.py before sampling or fitting",
+    "freeze validation selection rule",
+    "report all arms including failed runs"
+  ]
+}

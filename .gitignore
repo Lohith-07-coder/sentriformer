@@ -43,3 +43,7 @@ apps/sentrimail/data/*.json
 /camera_ready_revision/phase_2b/*.md
 /camera_ready_revision/**/*.csv
 !/camera_ready_revision/phase_2b/human_eval_templates/*_template.csv
+!/camera_ready_revision/phase_4/routing_distribution.csv
+!/camera_ready_revision/phase_4/csat_distribution.csv
+!/camera_ready_revision/phase_4/sentiment_distribution.csv
+/camera_ready_revision/phase_4/manuscript/figures/_*.json
